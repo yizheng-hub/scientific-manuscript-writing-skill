@@ -12,6 +12,7 @@ The skill emphasizes:
 
 - a single, explicit innovation and contribution across the title, abstract, introduction, results, discussion, and cover letter;
 - simple English and funnel-shaped abstracts and introductions
+- a [Final Scientific Writing Audit](skills/scientific-manuscript-writing/references/writing-and-contribution.md#final-scientific-writing-audit) that checks the central contribution, plain English, paragraph logic, unnecessary research history, Highlights and editorial letters against the final evidence
 - a dedicated [Defensive Writing Audit](skills/scientific-manuscript-writing/references/writing-and-contribution.md#defensive-writing-audit) that reviews the manuscript, SI, and responses to reviewers paragraph by paragraph while protecting material disclosures and adverse findings
 - discovery-led prose that excludes code variables, trial logs, tuning chronology, and project-report narration from the manuscript;
 - figure-led results in which every results panel is data-backed, cited, and interpreted in order;

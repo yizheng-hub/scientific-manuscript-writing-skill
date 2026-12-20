@@ -22,6 +22,14 @@ Also create a novelty-delta table for the closest precedent in every relevant fi
 
 If a claim lacks direct evidence, narrow the claim or perform the necessary analysis. Do not repair an evidence gap with more confident wording.
 
+### Keep the scientific contribution stable
+
+Record a short private account of the stakes, precise gap, original contribution, approach, principal result, change in understanding and possible use. Locate the direct evidence for each substantive claim. Distinguish what the authors created from how they created it, what they measured and what they infer. A method paper can lead with a new capability. A proposed mechanism needs evidence beyond predictive success.
+
+Ask what an informed reader could have said before seeing these results. If the headline survives without this study, identify the new estimate, discriminating comparison, boundary, resolved disagreement or demonstrated capability. A rigorous replication can change confidence. State what it establishes. Classify additional support, robustness checks, corrections and implementation improvements accurately. Do not manufacture novelty.
+
+Test the strongest alternative explanation and the most relevant baseline. If another approach wins on an important outcome, report the trade-off and justify the choice against the intended use. Compare the revised account with the original after substantive edits. Change the central claim only for a documented reason grounded in evidence, corrected interpretation or scope. Reassess criticism independently. Preserve sound passages during local edits.
+
 ## Keep one story across the manuscript
 
 - **Title:** Name the research object and the most transferable finding. Lead with the method only when the method is the principal scientific advance.
@@ -44,6 +52,27 @@ Make every quantitative comparison interpretable. Pair a change with its meaning
 Define a central construct at first use and distinguish it from nearby concepts. If the construct is estimated, inferred, proxied, or model-derived, say so consistently instead of presenting it as directly observed.
 
 Classify every central claim as descriptive, associational, predictive, attributive, mechanistic, or causal. Audit verbs against the study design and evidence level. Do not turn temporal order, model attribution, prediction, or association into causation through wording.
+
+### Edit for reasoning and plain English
+
+Read adjacent sentences aloud in sequence. Identify the question left open by each paragraph and how the next answers it. Introduce a method once the reader knows which unresolved problem requires its particular capability. Name the referent of an ambiguous “this”, “it” or “these”. A transition word cannot supply a missing premise. Supply the verified link, reorder the passage or narrow the claim.
+
+Prefer familiar words, concrete subjects and finite verbs. Keep precise technical terms. Check stacked nouns, invented labels, mechanical lists, repeated openings, decorative punctuation and strings of qualifiers. Replace generic claims of importance with the specific relationship, consequence or decision. Treat these as editorial cues, never automatic substitutions. When shortening, cut repetition and secondary detail first. Retain the subject, comparator, direction, uncertainty and conditions needed to understand the finding.
+
+| Illustrative draft | Editorial decision |
+|---|---|
+| “The implementation of the procedure enables the identification of seasonal differences.” | “The procedure identifies seasonal differences.” |
+| “We then compared the two groups.” | In Results, give the observed difference or null result with its uncertainty. If the evidence is unavailable, request verification before asserting a direction. |
+| “We did not test every possible condition.” | Cut an irrelevant disclaimer. If coverage matters, specify the tested range and the inference it permits. |
+| “The analysis excluded incomplete observations.” | Retain the exclusion, its rationale, affected denominator and implications. |
+| “These findings have important implications.” | Name the supported implication or delete the sentence. |
+
+### Write for each reading context
+
+- **Highlights** each convey one advance in accessible language. Temporarily hide numbers and ask what the reader learns. Restore decisive estimates, thresholds and uncertainty. If the estimate itself is new, identify the quantity, population and why its magnitude matters. Avoid bullets devoted only to sample size, workflow or model counts.
+- **Abstract** must stand alone after shortening. Recover the stakes, gap, comparison, answer and consequence from the abstract alone. Explain what changed before adding secondary metrics.
+- **Results and Conclusion** answer the scientific question. Replace a sequence of tasks with findings supported by comparisons. Retain a null result when it changes the answer. Move operational detail to Methods or SI.
+- **Cover letter** gives an editor the stakes, unresolved issue, specific advance, decisive evidence and relevance to readers in the current submission. Avoid claims based on effort or earlier drafts. For a revision, distinguish actual reviewer requests from internal deliberation and verify the reply against the submitted version.
 
 ## Defensive Writing Audit
 
@@ -71,6 +100,16 @@ For example, consider a study with data from one site and a separate test period
 When an adverse finding reveals a trade-off or boundary, explain how it changes the interpretation. If it invalidates a claim, correct the analysis or narrow or withdraw the claim.
 
 Record coverage and exceptions privately. For each flagged passage, note location, purpose, decision (keep, revise, move, or delete), and the evidence or disclosure preserved. Reread revised paragraphs in sequence and verify that comparisons, uncertainty, causal strength, adverse findings, and response locations still agree across files. A justified phrase may remain. An omitted disclosure or an unanswered reviewer concern blocks sign-off.
+
+## Final Scientific Writing Audit
+
+Run a separate editorial pass on the actual delivery text after integrating reviews and completing the Defensive Writing Audit. Cover the title, abstract, headings, body, captions, notes, SI, Highlights, cover letter and author replies wherever supplied. Protect reviewer quotations. For review-only work, propose changes without altering files. A partial edit covers the requested text and accessible context only.
+
+1. **Read without the project history.** Reconstruct the problem, unknown, innovation, finding, evidence and impact. Compare with the verified contribution account. Flag shifts from an observation to a mechanism, a projection to an outcome or an aspiration to a demonstrated benefit.
+2. **Decide sentence by sentence.** Ask “What would a reader lose if this disappeared?” and “Would I include it without an imagined reviewer objection?” Keep, rewrite, relocate or delete. Remove unsupported praise, repetition, irrelevant omissions, debugging, file names, internal labels, trial chronology and version commentary. Preserve formal comparisons, reporting obligations, material decisions and adverse evidence. Keep needed identifiers in reproducibility material with readable definitions.
+3. **Read across boundaries.** Trace the argument across paragraphs and sections. Repair missing premises, abrupt technical shifts, vague pronouns, translation-like phrasing and repetitive templates. Check every number's purpose, every comparison's baseline and every verb's evidential strength. Read shortened passages again in isolation.
+4. **Verify the edited version.** Reconcile claims across the abstract, main text, SI and editorial materials. Check key values, units, qualifiers, source references and response locations against evidence. Compare with the last approved text for lost disclosures or unintended changes. Recheck affected technical, reader and layout reviews after corrections.
+5. **Record scope and outcome privately.** Note the version, sections read, location and reason for significant changes, disclosures retained, recheck results and open questions. Report coverage and unresolved issues briefly to the author. Never certify unread material, unperformed reviews or unresolved meaning-changing problems. Keep audit language out of publication files.
 
 ## Reference discipline
 

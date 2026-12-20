@@ -9,6 +9,8 @@ Turn the supplied evidence into a clear scientific claim, a figure-led evidence 
 
 ## Route the task
 
+- For any writing, polishing, shortening or rewriting, read [writing and contribution](references/writing-and-contribution.md). Start with the scientific question and the evidenced advance. Cut irrelevant process history and anticipatory defenses. Preserve evidence that could change the reader's judgment.
+- Before returning edited prose, run the [Final Scientific Writing Audit](references/writing-and-contribution.md#final-scientific-writing-audit). Cover the whole final package for submission and the supplied scope for a partial edit. Report incomplete coverage honestly.
 - For a full manuscript or a substantial revision, read [references/master-prompt.md](references/master-prompt.md) and [references/writing-and-contribution.md](references/writing-and-contribution.md).
 - For reviewer responses, defensive writing audits, and submission checks, follow the [Defensive Writing Audit](references/writing-and-contribution.md#defensive-writing-audit). Run it as a separate paragraph-by-paragraph pass on the final manuscript, SI, and any response letter before signing off. Recheck affected passages after edits.
 - For experimental design, analysis planning, result verification, or reproducibility, also read [references/evidence-and-workflow.md](references/evidence-and-workflow.md).
@@ -25,6 +27,8 @@ Turn the supplied evidence into a clear scientific claim, a figure-led evidence 
 4. Organize Results around scientific findings and figures. Cite and interpret every panel in order. Use conceptual or framework panels only when a Methods overview genuinely needs them; Results panels must carry data or analysis.
 5. Build Title, Abstract, Introduction, Discussion, SI, captions, and any cover letter around the same contribution. Keep claims, numbers, terminology, units, colors, and numbering synchronized.
 6. For a full manuscript or journal-ready package, run the required cold-read roles as separate agents or isolated contexts when orchestration is available; do not blend them into one simulated multi-role review. Integrate only after independent reports are frozen, fix supported issues, and repeat affected technical, field-expert, reader, visual, and publication-file checks until they pass.
+
+7. After integrating edits, complete the dedicated writing audit on the delivery version. Reopen affected checks after any correction. Keep review notes outside the manuscript.
 
 ## Non-negotiable standards
 

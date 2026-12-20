@@ -58,6 +58,10 @@ After integrating reviews and completing routine scientific, data, reference, la
 
 Record which documents and sections were read paragraph by paragraph, including passages with no flagged phrases. Before sign-off, resolve redundant defenses, restore any lost disclosures, and verify each answer and cited change against the revised text. Recheck affected paragraphs, evidence, and page or line references after any later edits. Keep audit notes private.
 
+### Final Scientific Writing Audit
+
+After the defensive pass and review integration, follow the [Final Scientific Writing Audit](writing-and-contribution.md#final-scientific-writing-audit) on the delivery version. Have the academic editor compare independent reader paraphrases with the verified claim. Have the field reviewer challenge common knowledge and the technical reviewer verify preserved meaning. Compare accepted passages with the revision. Record actual coverage, unresolved issues and affected rereads before sign-off. A checklist or phrase search alone cannot establish full-text review.
+
 ## Common questions
 
 Ask every role, at its appropriate level:
