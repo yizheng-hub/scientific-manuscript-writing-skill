@@ -1,6 +1,6 @@
 ---
 name: scientific-manuscript-writing
-description: Develop, revise, audit, and format high-level scientific manuscripts, Supplementary Information, captions, figures, and publication Word files when evidence-led storytelling, contribution framing, cross-document consistency, or journal-ready visual design is required. Do not use for ordinary reports, essays, or administrative documents.
+description: Develop, revise, audit, and format scientific manuscripts, Supplementary Information, responses to reviewers, captions, figures, and publication Word files. Use for evidence-led storytelling, contribution framing, defensive writing audits, cross-document consistency, or journal-ready visual design. Do not use for ordinary reports, essays, or administrative documents.
 ---
 
 # Scientific Manuscript Writing
@@ -10,6 +10,7 @@ Turn the supplied evidence into a clear scientific claim, a figure-led evidence 
 ## Route the task
 
 - For a full manuscript or a substantial revision, read [references/master-prompt.md](references/master-prompt.md) and [references/writing-and-contribution.md](references/writing-and-contribution.md).
+- For reviewer responses, defensive writing audits, and submission checks, follow the [Defensive Writing Audit](references/writing-and-contribution.md#defensive-writing-audit). Run it as a separate paragraph-by-paragraph pass on the final manuscript, SI, and any response letter before signing off. Recheck affected passages after edits.
 - For experimental design, analysis planning, result verification, or reproducibility, also read [references/evidence-and-workflow.md](references/evidence-and-workflow.md).
 - For SI, captions, tables, cross-references, or abbreviations, read [references/si-and-captions.md](references/si-and-captions.md).
 - For figure planning, plotting, figure review, or visual restyling, read [references/figure-design.md](references/figure-design.md) and [references/visual-exemplars.md](references/visual-exemplars.md). For plotting code or notebooks, also read [references/plot-notebook.md](references/plot-notebook.md). Inspect the bundled synthetic exemplars and any user-supplied licensed references as visual grammar while preserving the new study's evidence structure.

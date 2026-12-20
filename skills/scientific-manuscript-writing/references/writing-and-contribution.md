@@ -45,37 +45,32 @@ Define a central construct at first use and distinguish it from nearby concepts.
 
 Classify every central claim as descriptive, associational, predictive, attributive, mechanistic, or causal. Audit verbs against the study design and evidence level. Do not turn temporal order, model attribution, prediction, or association into causation through wording.
 
-## Detect and remove defensive writing
+## Defensive Writing Audit
 
-Defensive writing is language whose main function is to anticipate criticism rather than advance the question, evidence, interpretation, or necessary boundary. Common forms include:
+Run a dedicated pass after substantive edits and routine checks of science, data consistency, references, language, and formatting. Read every paragraph of the manuscript, SI, and author responses in context, including captions and notes. Leave quoted reviewer comments intact. For a partial assignment, identify the material reviewed and limit any sign-off to that scope.
 
-- adding "this does not mean..." immediately after a supported finding;
-- repeatedly stressing that a metric is not a different construct that nobody claimed it was;
-- inserting a limitation after each result;
-- listing failed runs, skipped tests, internal stopping reasons, or audit status;
-- using vague hedges in layers: "may potentially perhaps suggest";
-- pre-emptively rebutting imagined reviewers;
-- describing the paper as safe, validated, passed, failed, qualified, or reviewed when those are internal workflow labels.
+### Test the purpose of each paragraph
 
-For every sentence, ask whether it performs one of these functions: scientific claim, evidence, interpretation, necessary method, logical transition, literature context, reproducibility detail, or material boundary. Delete or rewrite sentences that perform none.
+1. Identify the scientific question or actual reviewer concern the paragraph answers. Read its opening and closing sentences alongside the surrounding paragraphs. Check whether each sentence advances a claim, evidence, interpretation, transition, necessary method, disclosure, or answer.
+2. Flag `rather than`, `instead of`, `We did not`, `This study does not`, `It should be noted that`, `These results should not be interpreted as`, `Although the model cannot`, and close variants. Judge each occurrence in context. Keep precise contrasts, negative findings, and disclosures when they change meaning. Never run a blanket replacement.
+3. Check for implicit defensiveness even where no phrase matches. Look for a caveat after every finding, repeated scope reminders, catalogues of unperformed work, accounts of discarded alternatives, or assurances aimed at an imagined objection. Replace unsupported reassurance with the relevant design, control, or evidence. If evidence is missing, narrow the claim or flag the gap. Remove stacked hedges while preserving justified uncertainty.
+4. Before cutting, ask whether omission would change a reader's judgment of validity, reproducibility, interpretation, or a reviewer's decision. Report formal controls and sensitivity analyses, including adverse, null, and contradictory outcomes. Disclose consequential assumptions, protocol changes, exclusions, selection rules, and failed validations. Explain their effect where it matters. Keep routine debugging and inconsequential trials in the research record.
 
-Instead of a broad disclaimer, state the condition that actually governs the claim:
+### Put each statement where it helps the reader
 
-> Under [tested population/conditions], Y changed by [effect and uncertainty].
+- **Introduction** establishes significance, the unresolved question, the gap, and the contribution.
+- **Methods** explains the final design, rationale, assumptions, scope, validation, and consequential deviations. Define the model domain here. Repeat only conditions needed to interpret a specific claim.
+- **Results** states findings, patterns, comparisons, magnitude, and uncertainty. Keep a qualifying condition beside the finding if removing it would mislead.
+- **Discussion** relates the findings to prior work, plausible mechanisms, scientific contribution, and supported engineering or adaptation implications. Distinguish tested mechanisms from hypotheses. Usually reserve two or three sentences in the final paragraph for study-wide limitations and their consequences.
+- **Conclusion**, when separate, answers the original question and identifies the advance and its value. Otherwise give that answer in the Discussion.
+- **SI** supplies reproducible detail, validation, and robustness evidence. Keep findings that change the central conclusion visible in the main text.
+- **Response to reviewers** answers each actual concern directly and courteously. Give evidence, the change made, and its verified location. If no change or requested analysis was made, say so, explain the scientific reason briefly, and state any effect on the claim. Avoid arguing about motives. Keep the reply consistent with the revised manuscript and SI.
 
-This preserves scientific scope without turning the paragraph into a rebuttal.
+For example, consider a study with data from one site and a separate test period. In Results, “Prediction error fell during the held-out period at the study site” states the finding if the data show a decline. If a reviewer asks whether the model was validated elsewhere, “We did not test the model at another site. The held-out period tests performance over time at the same site” answers the question directly. Both statements preserve the same boundary.
 
-## Scientific honesty with non-positive results
+When an adverse finding reveals a trade-off or boundary, explain how it changes the interpretation. If it invalidates a claim, correct the analysis or narrow or withdraw the claim.
 
-Do not hide a result because it is null, adverse, or contrary to the expected direction. Decide whether it changes the scientific conclusion.
-
-- If it does, state the insight it reveals, such as a trade-off, boundary condition, or separation between mechanisms.
-- If it is a technical failure that does not affect valid results, keep it in internal records.
-- If it invalidates a claim, repair the analysis or narrow the claim before writing.
-
-Keep local scope conditions beside the claim they govern: population, setting, comparator, measured versus inferred status, and tested range. These are not defensive limitations. Reserve the final Discussion paragraph for two or three confident, factual sentences on genuine study-level limitations and the most specific next research direction. Ordinary implementation diagnostics belong in code documentation or internal records.
-
-For the house style, keep the genuine study-level limitations to two or three confident, factual sentences in the final Discussion paragraph. Do not distribute them through the manuscript.
+Record coverage and exceptions privately. For each flagged passage, note location, purpose, decision (keep, revise, move, or delete), and the evidence or disclosure preserved. Reread revised paragraphs in sequence and verify that comparisons, uncertainty, causal strength, adverse findings, and response locations still agree across files. A justified phrase may remain. An omitted disclosure or an unanswered reviewer concern blocks sign-off.
 
 ## Reference discipline
 
@@ -90,5 +85,5 @@ For a full-length high-level research article, aim for at least 45 verified refe
 - Does every major claim point to evidence?
 - Are contribution statements stronger than method descriptions but no stronger than the evidence?
 - Are limitations concentrated and proportionate rather than scattered?
-- Would removing a sentence make the scientific argument weaker? If not, remove it.
+- Would removing this sentence cost the reader evidence, a necessary qualification, a disclosure, a logical transition, or a direct answer? Cut only what serves no purpose.
 
