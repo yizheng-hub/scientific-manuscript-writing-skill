@@ -40,6 +40,11 @@ When authoring a deliverable, copy the template and retain only the relevant par
 
 ## Equations
 
+- Insert even a lone mathematical variable as an inline Word Equation in prose, definitions, captions, notes and table cells throughout the main text and SI. Keep ordinary numbers, units and prose in text. Cross-check each defined symbol against its later occurrences. Convert any linear input to editable Professional form. Reject visible code, raw TeX, underscores, carets and font tricks.
+- Use Word's Superscript or Subscript character property for nonmath scripts (affiliation markers, chemical indices and unit powers). Use structured equation scripts inside math (OMML sSub, sSup or sSubSup). Never substitute raised or lowered Unicode lookalikes, small fonts or baseline shifts.
+- House style uses italics for variables, symbolic quantities and operators including equals, plus and minus. Keep digits upright even in indices, powers and coefficients. Split mixed runs by style. Use no typed spaces around operators, including nonbreaking or thin spaces. Preserve Word's automatic math spacing. Check both properties and final appearance because math fonts may render operators without visible slant.
+- During final review, open representative inline and display expressions in Word's equation editor where available. Verify scripts are independently editable. The structural preflight cannot identify every variable in prose or guarantee rendered slant.
+
 - Use native editable Word equations (OMML/Word Equation), not plain-text approximations, screenshots, SVG/EMF pictures, or raster images. An equation stored as any image object is a structural failure, even when it looks sharp in the rendered page.
 - Place each display equation in a borderless, unshaded one-row, two-column table. Use a wide left cell for the centered equation and a narrow right cell for the number in the form `Eq. (1)`.
 - Vertically center both cells. Keep the number aligned consistently and update it sequentially according to the target journal. Do not simulate the layout with spaces or tab stops.

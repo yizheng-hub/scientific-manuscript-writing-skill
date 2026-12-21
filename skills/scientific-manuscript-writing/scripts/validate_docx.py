@@ -328,6 +328,22 @@ def validate(path: Path) -> list[str]:
             if "caption" not in following_style and not caption_shape:
                 errors.append(f"paragraph {index}: figure drawing is not followed by a caption paragraph")
 
+    for index, paragraph in enumerate(paragraphs, 1):
+        visible = paragraph_text(paragraph) + "".join(t.text or "" for t in paragraph.findall(".//m:t", NS))
+        if re.search(r"[¹²³⁰⁴-⁹₀-₉⁺⁻⁼₊₋₌]", visible):
+            errors.append(f"paragraph {index}: use Word script formatting or structured OMML scripts")
+        for equation in paragraph.findall(".//m:oMath", NS):
+            expression = "".join(t.text or "" for t in equation.findall(".//m:t", NS))
+            if re.search(r"\s[=+−-]|[=+−-]\s", expression):
+                errors.append(f"paragraph {index}: remove typed spaces around math operators")
+            for run in equation.findall(".//m:r", NS):
+                value = "".join(t.text or "" for t in run.findall("m:t", NS))
+                style = attr(run.find("m:rPr/m:sty", NS), "val", "m")
+                if style in ("i", "bi") and re.search(r"\d", value):
+                    errors.append(f"paragraph {index}: use upright digits in equations")
+                if re.search(r"[=+−-]", value) and style not in ("i", "bi"):
+                    errors.append(f"paragraph {index}: verify italic math operators")
+
     for math_para in document.findall(".//m:oMathPara", NS):
         if not has_ancestor(math_para, q("w", "tbl")):
             errors.append("display equation appears outside the required one-row two-column layout table")
