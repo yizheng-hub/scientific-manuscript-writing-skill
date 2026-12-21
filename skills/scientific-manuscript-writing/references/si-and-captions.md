@@ -20,7 +20,7 @@ Every supplementary panel must be cited and explained in sequence. Do not insert
 
 A reader should understand the figure by viewing the image and caption without reading the surrounding body text. Each caption should provide, as applicable:
 
-- a concise, finding-oriented figure title;
+- a concise factual title naming the comparison or displayed relationship;
 - an ordered description of every panel using `(a)`, `(b)`, ...;
 - the object, population, condition, and comparison shown;
 - definitions of colors, symbols, lines, shading, size encodings, and facets;
@@ -33,7 +33,7 @@ A reader should understand the figure by viewing the image and caption without r
 
 Captions describe the evidence objectively. The body text or SI narrative explains the result, mechanism, scientific contribution, and broader meaning. Do not extend the Discussion inside a caption.
 
-Use a factual takeaway as the figure title: state the empirical relationship the panels establish without adding an unsupported mechanism. Provide redundant non-color encodings where practical, confirm grayscale legibility, and prepare alt text or an equivalent concise textual description when the publication workflow supports it.
+Apply the checklist selectively. Read each main and SI figure with only its caption. Keep the minimum information required to decode it, including necessary statistics and disclosures. Define shared encodings once. Move analysis to the paragraph citing that panel. Preserve captions that already work. Do not impose a word quota or duplicate readable axis labels. Provide redundant non-color encodings where practical, confirm grayscale legibility, and prepare alt text or an equivalent concise textual description when the publication workflow supports it.
 
 Use a short note below a figure or table when a dense definition, naming convention, formula, or repeated qualification would make the caption difficult to follow. Notes clarify reading; they do not become a second discussion.
 

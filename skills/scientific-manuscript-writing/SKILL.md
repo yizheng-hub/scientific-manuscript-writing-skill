@@ -31,6 +31,8 @@ Turn the supplied evidence into a clear scientific claim, a figure-led evidence 
 
 7. After integrating edits, complete the dedicated writing audit on the delivery version. Reopen affected checks after any correction. Keep review notes outside the manuscript.
 
+8. Treat each reported defect as a prompt to check the entire comparable population across the in-scope manuscript, SI and submission files. Find the cause, repair every confirmed instance, preserve approved work, then repeat the scan on the delivery version. For Word deliverables complete the [Final Word Typography and Publication Audit](references/word-template.md#final-word-typography-and-publication-audit).
+
 ## Non-negotiable standards
 
 - Do not fabricate data, methods, results, references, or certainty. Mark unresolved facts for verification.

@@ -154,12 +154,17 @@ def validate_cross_references(paragraph, index: int, styles_by_id, errors: list[
     item_pattern = r"(?:S?\d+[a-z]?(?:\s*[–-]\s*(?:S?\d+[a-z]?|[a-z]))?|[a-z])"
     connector_pattern_text = r"(?:\s*,\s*(?:and\s+)?|\s+and\s+)"
     expression_pattern = re.compile(
-        rf"\b(?P<label>Figs?\.|Tables?|Sections?)\s+"
-        rf"(?P<items>S?\d+[a-z]?(?:\s*[–-]\s*(?:S?\d+[a-z]?|[a-z]))?"
+        rf"\b(?P<label>Figs?\.|Tables?|Sections?|Supplementary\s+Notes?)\s+"
+        rf"(?P<items>S?\d+(?:\.\d+)*[a-z]?(?:\s*[–-]\s*(?:S?\d+[a-z]?|[a-z]))?"
         rf"(?:{connector_pattern_text}{item_pattern})*)",
         flags=re.IGNORECASE,
     )
+    previous_end = None
     for match in expression_pattern.finditer(text):
+        if previous_end is not None and text[previous_end:match.start()].strip() and re.fullmatch(r"\s*,?\s*(?:and|or)?\s*", text[previous_end:match.start()], re.I):
+            if not segment_is_regular(text, bold, previous_end, match.start()):
+                errors.append(f"paragraph {index}: mixed cross-reference connector must be regular weight")
+        previous_end = match.end()
         label_end = match.start("items")
         if not segment_is_bold(text, bold, match.start("label"), label_end):
             errors.append(f"paragraph {index}: cross-reference label must be bold")
@@ -197,11 +202,13 @@ def validate_cross_references(paragraph, index: int, styles_by_id, errors: list[
             )
 
 
-def validate(path: Path) -> list[str]:
+def validate(path: Path, *, review=True) -> list[str]:
     errors: list[str] = []
     with zipfile.ZipFile(path) as archive:
         document = ET.fromstring(archive.read("word/document.xml"))
         styles = ET.fromstring(archive.read("word/styles.xml"))
+        extra = {name: ET.fromstring(archive.read(name)) for name in archive.namelist()
+                 if re.fullmatch(r"word/(?:(?:header|footer)\d+|footnotes|endnotes)\.xml", name)}
     parent_map = {child: parent for parent in document.iter() for child in parent}
 
     def has_ancestor(element, tag) -> bool:
@@ -217,12 +224,34 @@ def validate(path: Path) -> list[str]:
             if root.findall(f".//w:{flag}", NS):
                 errors.append(f"{scope_name} contains w:{flag}, which can create a left-margin black square")
 
-    for root_name, root in (("styles", styles), ("document", document)):
-        for fonts in root.findall(".//w:rFonts", NS):
-            for key in ("ascii", "hAnsi", "eastAsia"):
+    for root_name, root in [("styles", styles), ("document", document), *extra.items()]:
+        parents = {child: node for node in root.iter() for child in node}
+        for index, fonts in enumerate(root.findall(".//w:rFonts", NS), 1):
+            owner = parents.get(parents.get(fonts))
+            math = owner is not None and owner.tag == q("m", "r")
+            if any(key.lower().endswith("theme") for key in fonts.attrib):
+                errors.append(f"{root_name} font {index}: resolve theme font overrides explicitly")
+            for key in ("ascii", "hAnsi", "eastAsia", "cs"):
                 value = attr(fonts, key)
-                if value and value != "Times New Roman":
-                    errors.append(f"{root_name} uses non-Times New Roman font {value!r}")
+                if value and value != "Times New Roman" and not (math and value == "Cambria Math"):
+                    errors.append(f"{root_name} font {index}: unexpected {key} font {value!r}")
+
+    if review:
+        sections = document.findall(".//w:sectPr", NS)
+        # Only the bundled composite template includes a final letter section.
+        if (len(sections) == 3 and "[Target journal]" in paragraph_text(document)
+                and paragraph_text(document).strip().endswith("[Corresponding author name, affiliation, and email]")):
+            sections = sections[:-1]
+        if not sections:
+            errors.append("missing review sections and line numbering")
+        for index, section in enumerate(sections, 1):
+            line = section.find("w:lnNumType", NS)
+            if (attr(line, "countBy") != "1" or attr(line, "restart") != "continuous"
+                    or attr(line, "start") not in (None, "0")):
+                errors.append(f"section {index}: require continuous line numbering from 1 on every line")
+        for index, paragraph in enumerate(document.findall(".//w:p", NS), 1):
+            if toggle_is_on(paragraph.find("w:pPr/w:suppressLineNumbers", NS)):
+                errors.append(f"paragraph {index}: suppressed line numbering")
 
     styles_by_name = {}
     styles_by_id = {}
@@ -233,6 +262,26 @@ def validate(path: Path) -> list[str]:
         name = attr(style.find("./w:name", NS), "val")
         if name:
             styles_by_name[name.lower()] = style
+
+    if review:
+        line_style = styles_by_name.get("line number")
+        fonts = None if line_style is None else line_style.find("w:rPr/w:rFonts", NS)
+        if any(attr(fonts, key) != "Times New Roman" for key in ("ascii", "hAnsi")):
+            errors.append("Line Number character style must explicitly use Times New Roman")
+    for level, size in ((1, "28"), (2, "24")):
+        heading = styles_by_name.get(f"heading {level}")
+        if heading is None:
+            continue
+        sid = attr(heading, "styleId")
+        if not style_is_bold(sid, styles_by_id):
+            errors.append(f"heading {level} must be bold")
+        for index, paragraph in enumerate(document.findall(".//w:p", NS), 1):
+            if attr(paragraph.find("w:pPr/w:pStyle", NS), "val") != sid:
+                continue
+            for run in paragraph.findall(".//w:r", NS):
+                if paragraph_text(run).strip() and (not run_is_bold(run, styles_by_id, sid)
+                        or attr(run.find("w:rPr/w:sz", NS), "val") not in (None, size)):
+                    errors.append(f"paragraph {index}: heading {level} overrides template size or bold")
 
     def check_style(name: str, size: str, before: str | None, after: str | None, line: str | None = None) -> None:
         style = styles_by_name.get(name.lower())
@@ -454,13 +503,15 @@ def validate(path: Path) -> list[str]:
 
 
 def main() -> int:
-    if len(sys.argv) < 2:
-        print("usage: validate_docx.py FILE.docx [FILE.docx ...]", file=sys.stderr)
+    review = "--no-line-numbers" not in sys.argv[1:]
+    paths = [arg for arg in sys.argv[1:] if arg != "--no-line-numbers"]
+    if not paths:
+        print("usage: validate_docx.py [--no-line-numbers] FILE.docx [FILE.docx ...]", file=sys.stderr)
         return 2
     failed = False
-    for raw_path in sys.argv[1:]:
+    for raw_path in paths:
         path = Path(raw_path)
-        errors = validate(path)
+        errors = validate(path, review=review)
         if errors:
             failed = True
             print(f"FAIL {path}")

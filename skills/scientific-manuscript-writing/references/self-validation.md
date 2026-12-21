@@ -89,3 +89,6 @@ Record an internal matrix with: canonical answer; reader paraphrase for each req
 
 Save the validation report as an internal artifact. Do not insert role labels, scores, AI commentary, or review history into the manuscript.
 
+### Final Word Typography and Publication Audit
+
+The publication-file auditor runs the [full Word audit](word-template.md#final-word-typography-and-publication-audit) after writing edits and field refresh. Every defect triggers a document-wide search for the same failure, a bounded repair and a second search. The visual reader checks every main and SI figure with its caption. Record actual coverage separately for structural validation, Word inspection and rendered-page review.
