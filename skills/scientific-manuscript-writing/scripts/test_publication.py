@@ -5,7 +5,7 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from validate_docx import NS, q, validate, validate_cross_references
+from validate_docx import NS, q, toggle_is_on, validate, validate_cross_references
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets" / "Manuscript Template.docx"
 
@@ -60,6 +60,38 @@ class PublicationTests(unittest.TestCase):
         for *args, message in cases:
             with self.subTest(args=args):
                 self.assertTrue(any(message in e for e in validate(altered(*args))))
+
+    def test_template_replacement_safety(self):
+        with zipfile.ZipFile(TEMPLATE) as archive:
+            doc = ET.fromstring(archive.read("word/document.xml"))
+            for name in ("word/styles.xml", "word/stylesWithEffects.xml"):
+                styles = ET.fromstring(archive.read(name))
+                self.assertIsNone(styles.find(".//w:style[@w:styleId='Title']/w:pPr/w:pBdr", NS))
+        self.assertFalse(doc.findall(".//w:br[@w:type='page']", NS))
+        self.assertEqual(len(doc.findall(".//w:sectPr", NS)), 3)
+        for run in doc.findall(".//w:r", NS):
+            text = "".join(t.text or "" for t in run.findall("w:t", NS))
+            if "[" in text:
+                self.assertIsNone(run.find("w:rPr/w:color[@w:val='595959']", NS))
+                self.assertFalse(toggle_is_on(run.find("w:rPr/w:i", NS)))
+        paragraphs = doc.findall(".//w:p", NS)
+        text = ["".join(t.text or "" for t in p.findall(".//w:t", NS)) for p in paragraphs]
+        text = [t.replace("\u00a0", " ") for t in text]
+        main = text[:text.index("Supplementary Information for")]
+        self.assertTrue(any("Table S1" in t for t in main))
+        table = next(i for i,t in enumerate(text) if t.startswith("Table S1 |"))
+        self.assertIn("Table S1", text[table-1])
+
+    def test_words_after_panel_range(self):
+        for tail, expected in [(" and explain", False), (" and d", True)]:
+            p = ET.Element(q("w", "p"))
+            first = ET.SubElement(p, q("w", "r"))
+            ET.SubElement(ET.SubElement(first, q("w", "rPr")), q("w", "b"))
+            ET.SubElement(first, q("w", "t")).text = "Figs. 2a–c"
+            ET.SubElement(ET.SubElement(p, q("w", "r")), q("w", "t")).text = tail
+            errors = []
+            validate_cross_references(p, 1, {}, errors)
+            self.assertEqual(bool(errors), expected)
 
     def test_mixed_references(self):
         for flags in [(True, False, True), (False, False, True), (True, True, True), (True, False, False)]:

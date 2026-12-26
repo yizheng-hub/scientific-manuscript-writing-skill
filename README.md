@@ -93,13 +93,25 @@ For the best result, provide the target journal and article type; current manusc
 
 ## Visual examples
 
-These synthetic examples illustrate the design, the paired comparison and a linked spatial analysis. [See the visual guide and example caption](skills/scientific-manuscript-writing/references/visual-exemplars.md).
+These three figures use synthetic data. [Read the design notes and example captions](skills/scientific-manuscript-writing/references/visual-exemplars.md) or [run the notebook](skills/scientific-manuscript-writing/assets/visual-exemplars/plot.ipynb). Each cell independently exports one figure as PNG, PDF and SVG.
 
-![Matched strips and tensile testing](skills/scientific-manuscript-writing/assets/visual-exemplars/paired-design.png)
+### C1 · Where are the individual stations?
 
-![Paired distributions, changes and confidence intervals](skills/scientific-manuscript-writing/assets/visual-exemplars/mixed-evidence.png)
+A locator and enlargement show local detail alongside the measured profiles.
 
-![Synthetic survey map linked to profiles and station observations](skills/scientific-manuscript-writing/assets/visual-exemplars/map-led-evidence.png)
+![Synthetic relief map with station detail and profiles](skills/scientific-manuscript-writing/assets/visual-exemplars/C1.png)
+
+### C2 · How does depth change across transects?
+
+The same stations are shown with depth bands and a transverse section. Compare the two layouts at equal width.
+
+![Depth bands linked to a transverse section and longitudinal profiles](skills/scientific-manuscript-writing/assets/visual-exemplars/C2.png)
+
+### D · How consistent is the paired change?
+
+The distributions, paired estimates and counts show spread, uncertainty and direction.
+
+![Paired changes, split distributions, estimates and direction counts](skills/scientific-manuscript-writing/assets/visual-exemplars/D.png)
 
 ## Main files
 

@@ -152,7 +152,7 @@ def validate_cross_references(paragraph, index: int, styles_by_id, errors: list[
         if re.search(pattern, text, flags=re.IGNORECASE):
             errors.append(f"paragraph {index}: invalid panel-reference grammar; {guidance}")
 
-    item_pattern = r"(?:S?\d+[a-z]?(?:\s*[–-]\s*(?:S?\d+[a-z]?|[a-z]))?|[a-z])"
+    item_pattern = r"(?:S?\d+[a-z]?(?:\s*[–-]\s*(?:S?\d+[a-z]?|[a-z]))?|[a-z]\b)"
     connector_pattern_text = r"(?:\s*,\s*(?:and\s+)?|\s+and\s+)"
     expression_pattern = re.compile(
         rf"\b(?P<label>Figs?\.|Tables?|Sections?|Supplementary\s+Notes?)\s+"

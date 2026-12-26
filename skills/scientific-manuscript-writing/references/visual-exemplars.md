@@ -2,6 +2,18 @@
 
 Open the rendered PNG matching the task. Inspect it beside the best approved project figure at equal width. State which comparison, hierarchy and encoding the current data support and which should be dropped. If previews cannot be viewed, record this and do not claim a visual match. Use the SVG for editable geometry. All values and locations are invented. Never copy exemplar data into a study.
 
+## Three worked data figures
+
+Open [C1](../assets/visual-exemplars/C1.png) and [C2](../assets/visual-exemplars/C2.png) together for a spatial study. They use the same synthetic surface and 48 stations. The lower plots show linear fits with pointwise 95% intervals from 1,000 bootstrap resamples within each transect. The example illustrates layout. Choose a resampling design appropriate to the actual independent units and spatial dependence.
+
+- **C1, local detail.** The relief, locator box and enlargement orient the reader to a channel and expose individual station depths. Illumination changes apparent color. Read precise values from labels or profiles. Use relief only when the underlying elevation or depth surface is supported. Never invent terrain to fill a locator map.
+- **C2, quantitative comparison.** Uniform depth bands use one scale. The marked A–A′ section crosses all three transects at the same northing. Its profile answers a different question from the longitudinal profiles. Prefer this treatment for magnitude comparisons. Verify the direction and intersection values against the input grid.
+- **[D, paired observations](../assets/visual-exemplars/D.png).** Use this for matched units with sufficient observations. Keep the same group order and colors across distributions, treatment marginals, estimates and direction counts. Heights are normalized separately. Compare spread on the horizontal axis. In the count panel each mark represents one pair, ordered by sign. Retain ties explicitly if present. Show raw observations instead of estimating smooth densities from sparse values.
+
+Example caption for D: **Fig. 1** | Tensile strength in 48 pairs per fabric. (a) Peak-normalized densities of treated minus untreated strength with medians, interquartile ranges and individual observations. (b) Untreated (left) and treated (right) distributions. (c) Mean paired changes and 95% percentile intervals from 4,000 paired bootstrap samples. (d) Gains and losses by fabric. MPa, megapascals.
+
+[Open the plotting notebook](../assets/visual-exemplars/plot.ipynb). Run any one of the three self-contained cells in a scratch directory with NumPy, SciPy, Matplotlib and Times New Roman. It writes PNG, PDF and SVG files under the corresponding example name. Use fresh output paths for research. All measurements, geography and labels in these examples are synthetic.
+
 ## Paired experiment, from method to result
 
 [Design](../assets/visual-exemplars/paired-design.png) uses a woven sample, two treatment paths and tensile grips to show the matched unit, random allocation, measurement and pairing. Read along the arrows. One input splits and rejoins at the comparison. Use actual subject-specific drawings for a new method.

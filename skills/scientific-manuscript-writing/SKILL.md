@@ -22,6 +22,10 @@ Turn the supplied evidence into a clear scientific claim, a figure-led evidence 
 
 For revisions, run the [structural defense check](references/writing-and-contribution.md#read-without-the-review-history) before polishing sentences. Review the current science without the response letter first. Then reconcile every reviewer request, changed denominator, quotation and locator. For figures, **open the relevant rendered PNG** via the [visual guide](references/visual-exemplars.md) before choosing a layout. Preserve the strongest approved design and compare new exports at matched widths.
 
+For spatial figures, compare [C1](assets/visual-exemplars/C1.png) with [C2](assets/visual-exemplars/C2.png) at print size. Choose local detail or a measured cross-section based on the question. For matched observations inspect [D](assets/visual-exemplars/D.png). The [example notebook](assets/visual-exemplars/plot.ipynb) has one independent cell per figure. Adapt the layout to verified project data. Keep the approved panels unchanged when testing a local revision.
+
+After filling a template, check actual replacement text, full-width figures and live fields using the [filled-copy check](references/word-template.md#filled-copy-check). Repeat after the final field update and pagination.
+
 ## Core workflow
 
 1. Read the journal rules, template, research materials, data, code outputs, current figures, and references. Record missing or unverified inputs without inventing them.

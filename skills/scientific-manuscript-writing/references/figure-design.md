@@ -12,6 +12,14 @@ Inventory existing main and SI panels before editing. Record which approved layo
 
 Open the relevant PNG in the visual guide, then identify which evidence relationship transfers. For Methods, sketch the actual object, transformation and measurable output with minimal labels. Trace every arrow, branch and join. Prefer small technical illustrations and visual alignment to numbered cards or paragraphs in boxes. Keep illustrated examples distinct from measured Results. Supply an editable vector source. For results verify axis limits against all displayed observations and intervals, consistent scales for direct comparison, matching insets and adequate space for keys.
 
+## Test the visual choice
+
+Ask what the reader must distinguish at the intended print width. Open the [worked examples](visual-exemplars.md#three-worked-data-figures). Compare two layouts using identical data, extents, units and unaffected panels. In C1 a locator and enlargement reveal nearby stations. In C2 a section line and aligned profile reveal a gradient. Select one when both would repeat the same finding. Label the section ends, direction and units. Trace each intersection back to the map. Keep the quantitative color scale free of illumination effects when comparing magnitudes.
+
+For paired data, start with the within-pair contrast. D adds marginal distributions, interval estimates and counts because each answers a separate question. Reconcile totals, direction, ties and missing pairs against the source. Omit panels that add no evidence. Give the main comparison most of the space. Align supporting strips and reduce the height of sparse panels before reducing label size.
+
+Use a muted hue per scientific role, a restrained accent for the focal comparison and thin neutral reference lines. Reserve strong contrast for data. Remove card frames, decorative gradients, simulated shadows and repeated icons. Inspect the export beside its reference at equal width, then inspect labels, symbols, axes, margins and legend clearance at full resolution and in the final document.
+
 ## Methods framework and conceptual figures
 
 A Methods framework is allowed only when it explains a scientific or computational relation that prose cannot show as clearly. It must be designed as a publication figure, not as a generic slide diagram.
