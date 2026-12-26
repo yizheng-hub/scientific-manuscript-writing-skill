@@ -62,6 +62,10 @@ Record which documents and sections were read paragraph by paragraph, including 
 
 After the defensive pass and review integration, follow the [Final Scientific Writing Audit](writing-and-contribution.md#final-scientific-writing-audit) on the delivery version. Have the academic editor compare independent reader paraphrases with the verified claim. Have the field reviewer challenge common knowledge and the technical reviewer verify preserved meaning. Compare accepted passages with the revision. Record actual coverage, unresolved issues and affected rereads before sign-off. A checklist or phrase search alone cannot establish full-text review.
 
+### Separate scientific coherence from review coverage
+
+First ask an independent reader without the review file to reconstruct the question and the chain of findings from the final article. If they can infer the reviewer checklist more readily than the scientific argument, revisit section order and emphasis. Then have the editor check each original subquestion against the answer, evidence, change and final locator. Record unresolved differences and recheck after reflow. Do not perform requested edits during a discussion-only review.
+
 ## Common questions
 
 Ask every role, at its appropriate level:

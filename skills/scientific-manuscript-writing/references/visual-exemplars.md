@@ -1,35 +1,24 @@
 # Synthetic visual exemplars
 
-Use the bundled figures as composition references, not as chart templates to copy mechanically. They contain invented geometry and values, no study-specific data, and no inference to report in a manuscript.
+Open the rendered PNG matching the task. Inspect it beside the best approved project figure at equal width. State which comparison, hierarchy and encoding the current data support and which should be dropped. If previews cannot be viewed, record this and do not claim a visual match. Use the SVG for editable geometry. All values and locations are invented. Never copy exemplar data into a study.
 
-## Map-led evidence chain
+## Paired experiment, from method to result
 
-Open `../assets/visual-exemplars/map-led-evidence.svg` before designing a spatial figure.
+[Design](../assets/visual-exemplars/paired-design.png) uses a woven sample, two treatment paths and tensile grips to show the matched unit, random allocation, measurement and pairing. Read along the arrows. One input splits and rejoins at the comparison. Use actual subject-specific drawings for a new method.
 
-Transferable features:
+[Result](../assets/visual-exemplars/mixed-evidence.png) keeps the treatment colors. Upper and lower densities share a row with paired differences and numerical intervals. Group by material across panels. The sign colors refer to group means, not individual points. Use paired differences only when pairing exists.
 
-- one dominant analytical map establishes the spatial claim;
-- boundaries are context while layered fills, symbols, flows, and an inset carry evidence;
-- supporting distribution, interval, and joint-relationship panels explain heterogeneity and uncertainty;
-- panel areas reflect scientific importance rather than an automatic equal grid;
-- one restrained semantic palette is reused across different chart families;
-- exact `(a) Title` headers, Times New Roman, compact gaps, and integrated frameless legends.
+Example caption: **Fig. 1** | Tensile strength by fabric. (a) Upper and lower densities show untreated and treated strips. Dots and bars mark medians and interquartile ranges (IQR). (b) Points show treated minus untreated strength for 48 pairs per fabric. Diamonds and horizontal lines mark means and 95% confidence intervals (CI) from 4,000 paired bootstrap resamples. (c) Estimates and intervals in megapascals (MPa).
 
-## Mixed evidence grammar
+## Linked spatial evidence
 
-Open `../assets/visual-exemplars/mixed-evidence.svg` before designing a non-spatial multi-panel figure.
+[Survey](../assets/visual-exemplars/map-led-evidence.png) links three transects to depth profiles and grain sizes from the same stations. The bathymetric surface and station colors have distinct keys. Match station ordering, profile direction and physical scale. A real map requires verified geometry, a suitable projection and supported measurements.
 
-Transferable features:
-
-- a response surface is used because the joint relation matters, not as a decorative heatmap;
-- a raincloud-like distribution, effect-size intervals, and a compact flow/decomposition panel reveal different aspects of one result;
-- the layout uses one wide anchor and smaller explanatory panels instead of repeating a 2-by-2 grid;
-- visual density comes from meaningful layers, not tiny text or ornamental marks;
-- color, shape, position, and uncertainty are coordinated and remain readable in grayscale.
+Build these examples with `python scripts/build_teaching_plates.py` (NumPy, Matplotlib 3.10+ and Times New Roman). The remaining two layout studies use `python scripts/build_visual_exemplars.py`. Their panels illustrate arrangement only. For a paper, derive every linked view from the same verified records.
 
 ## Dense spatiotemporal evidence
 
-Open `../assets/visual-exemplars/dense-spatiotemporal-evidence.svg` when one result needs coordinated scenario trends, a dense region-by-scenario comparison, and spatial interpretation.
+Open `../assets/visual-exemplars/dense-spatiotemporal-evidence.png` when one result needs coordinated scenario trends, a dense region-by-scenario comparison, and spatial interpretation.
 
 Transferable features:
 
@@ -42,13 +31,13 @@ Transferable features:
 
 ## Comparative network and matrix evidence
 
-Open `../assets/visual-exemplars/comparative-network-evidence.svg` when comparable spatial networks must be connected to temporal or matrix summaries.
+Open `../assets/visual-exemplars/comparative-network-evidence.png` when comparable spatial networks must be connected to temporal or matrix summaries.
 
 Transferable features:
 
 - four maps share extent, node/edge semantics, background normalization, north arrow, and scale treatment;
 - the lower band combines a marginal bubble trend with compact bivariate matrices instead of repeating more maps;
-- size, color, and line width have separate keys and consistent physical meaning;
+- read the matrix cell fill and circle area separately from the upper network key;
 - the layout uses repeated panels only because direct comparison is the scientific task;
 - labels and legends occupy reserved regions rather than covering network evidence.
 

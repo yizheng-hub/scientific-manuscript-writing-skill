@@ -45,6 +45,11 @@ class PublicationTests(unittest.TestCase):
 
     def test_corruption(self):
         cases = [
+            ("document", ".//w:p[w:pPr]/w:pPr/w:spacing", "before", "0", "before table title"),
+            ("document", ".//w:rPr/w:sz", "val", "22", "10.5 pt note"),
+            ("document", ".//w:rPr/w:b", "val", "0", "bold Note:"),
+            ("document", ".//w:rPr/w:b", "val", "0", "caption identifier"),
+
             ("document", ".//w:lnNumType", "start", "1", "continuous line"),
             ("styles", ".//w:rFonts", "asciiTheme", "majorHAnsi", "theme font"),
             ("styles", ".//w:style[@w:styleId='LineNumber']//w:rFonts", "ascii", "Arial", "Line Number"),

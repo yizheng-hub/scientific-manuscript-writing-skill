@@ -143,6 +143,7 @@ def validate_cross_references(paragraph, index: int, styles_by_id, errors: list[
         return
 
     invalid_patterns = (
+        (r"\bFigures?\s+S?\d+", "use Fig. or Figs. even at sentence start"),
         (r"\bFig\.\s*S?\d+[a-z](?:\s*,\s*[a-z])+", "use plural 'Figs.' and grammatical panel separators"),
         (r"\bFig\.\s*S?\d+[a-z]\s+and\s+[a-z]\b", "use plural 'Figs.' for two panels"),
         (r"\bFig\.\s*S?\d+[a-z]\s*[-–]\s*[a-z]\b", "use plural 'Figs.' for a panel range"),
@@ -341,6 +342,30 @@ def validate(path: Path, *, review=True) -> list[str]:
 
     for index, paragraph in enumerate(paragraphs, 1):
         validate_cross_references(paragraph, index, styles_by_id, errors)
+        style_id = attr(paragraph.find("w:pPr/w:pStyle", NS), "val")
+        if style_id in ("Caption", "TableNote"):
+            text, mask = paragraph_text_and_bold(paragraph, styles_by_id)
+            spacing = paragraph.find("w:pPr/w:spacing", NS)
+            if style_id == "TableNote":
+                if not text.startswith("Note: ") or not all(mask[:5]) or (len(mask) > 5 and mask[5]):
+                    errors.append(f"paragraph {index}: use bold Note: followed by a regular space")
+                style = styles_by_id.get(style_id)
+                default_size = attr(style.find("w:rPr/w:sz", NS), "val") if style is not None else None
+                default_space = attr(style.find("w:pPr/w:spacing", NS), "after") if style is not None else None
+                if (attr(spacing, "after") or default_space) != "240":
+                    errors.append(f"paragraph {index}: expected 12 pt after note")
+                for run in paragraph.findall("w:r", NS):
+                    if paragraph_text(run).strip() and (attr(run.find("w:rPr/w:sz", NS), "val") or default_size) != "21":
+                        errors.append(f"paragraph {index}: expected 10.5 pt note")
+                        break
+            else:
+                label = re.match(r"(Fig\.|Table)\s+S?\d+[a-z]?\b", text)
+                if label:
+                    end = label.end()
+                    if not segment_is_bold(text, mask, 0, end) or segment_is_bold(text, mask, end, len(text)):
+                        errors.append(f"paragraph {index}: bold the caption identifier only")
+                    if label[1] == "Table" and attr(spacing, "before") != "240":
+                        errors.append(f"paragraph {index}: expected 12 pt before table title")
         drawings = paragraph.findall(".//w:drawing", NS) + paragraph.findall(".//w:pict", NS)
         if not drawings or paragraph.find(".//m:oMath", NS) is not None:
             continue
@@ -383,14 +408,14 @@ def validate(path: Path, *, review=True) -> list[str]:
             errors.append(f"paragraph {index}: use Word script formatting or structured OMML scripts")
         for equation in paragraph.findall(".//m:oMath", NS):
             expression = "".join(t.text or "" for t in equation.findall(".//m:t", NS))
-            if re.search(r"\s[=+−-]|[=+−-]\s", expression):
+            if re.search(r"\s[=+−±<>≤≥≠-]|[=+−±<>≤≥≠-]\s", expression):
                 errors.append(f"paragraph {index}: remove typed spaces around math operators")
             for run in equation.findall(".//m:r", NS):
                 value = "".join(t.text or "" for t in run.findall("m:t", NS))
                 style = attr(run.find("m:rPr/m:sty", NS), "val", "m")
                 if style in ("i", "bi") and re.search(r"\d", value):
                     errors.append(f"paragraph {index}: use upright digits in equations")
-                if re.search(r"[=+−-]", value) and style not in ("i", "bi"):
+                if re.search(r"[=+−±<>≤≥≠-]", value) and style not in ("i", "bi"):
                     errors.append(f"paragraph {index}: verify italic math operators")
 
     for math_para in document.findall(".//m:oMathPara", NS):

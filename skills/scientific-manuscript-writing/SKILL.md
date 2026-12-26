@@ -20,6 +20,8 @@ Turn the supplied evidence into a clear scientific claim, a figure-led evidence 
 - For a DOCX deliverable, read [references/word-template.md](references/word-template.md), use [assets/Manuscript Template.docx](assets/Manuscript%20Template.docx), run `scripts/validate_docx.py` on the finished files, and follow the Documents skill's render-and-inspect gate.
 - For final validation, read [references/self-validation.md](references/self-validation.md). A full manuscript, SI, or journal-ready package must run every role listed there as independent agents or isolated contexts unless the user explicitly forbids orchestration; a narrower task runs the roles affected by that task.
 
+For revisions, run the [structural defense check](references/writing-and-contribution.md#read-without-the-review-history) before polishing sentences. Review the current science without the response letter first. Then reconcile every reviewer request, changed denominator, quotation and locator. For figures, **open the relevant rendered PNG** via the [visual guide](references/visual-exemplars.md) before choosing a layout. Preserve the strongest approved design and compare new exports at matched widths.
+
 ## Core workflow
 
 1. Read the journal rules, template, research materials, data, code outputs, current figures, and references. Record missing or unverified inputs without inventing them.

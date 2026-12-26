@@ -91,6 +91,16 @@ Agents that support automatic skill discovery may load it when a request clearly
 
 For the best result, provide the target journal and article type; current manuscript and SI; figures and captions; source data or verified result tables; analysis/plotting code; reference library; and any required Word or journal template. Missing evidence is marked for verification rather than invented.
 
+## Visual examples
+
+These synthetic examples illustrate the design, the paired comparison and a linked spatial analysis. [See the visual guide and example caption](skills/scientific-manuscript-writing/references/visual-exemplars.md).
+
+![Matched strips and tensile testing](skills/scientific-manuscript-writing/assets/visual-exemplars/paired-design.png)
+
+![Paired distributions, changes and confidence intervals](skills/scientific-manuscript-writing/assets/visual-exemplars/mixed-evidence.png)
+
+![Synthetic survey map linked to profiles and station observations](skills/scientific-manuscript-writing/assets/visual-exemplars/map-led-evidence.png)
+
 ## Main files
 
 - `skills/scientific-manuscript-writing/SKILL.md`: routing and non-negotiable standards.

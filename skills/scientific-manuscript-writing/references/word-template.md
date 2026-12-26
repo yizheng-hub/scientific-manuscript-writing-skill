@@ -18,7 +18,7 @@ When authoring a deliverable, copy the template and retain only the relevant par
 - Times New Roman throughout.
 - Main text and equations: 12 pt; justified; 1.5 line spacing; first-line indent of two characters (24 pt, implemented as approximately 0.33 in for 12 pt text); 6 pt before/after in the current house style.
 - Main section headings: 14 pt bold; subsection headings: 12 pt bold.
-- Figure captions, table text/notes, and references: 11 pt.
+- Figure captions, table cells, and references: 11 pt.
 - Place each figure in a centered figure paragraph with 12 pt space before and 0 pt after. Preserve its aspect ratio and final publication width.
 - Set each figure caption to 0 pt before and 12 pt after. Do not insert blank paragraphs to simulate figure or caption spacing.
 - Every Figure, Table, Section, and panel cross-reference in the main manuscript and SI uses the bold treatment demonstrated by the template, including references from the main text into SI and references within SI. Parentheses, commas, semicolons, and conjunctions remain regular weight.
@@ -28,7 +28,7 @@ When authoring a deliverable, copy the template and retain only the relevant par
 ## Data tables
 
 - Format every ordinary data or text table as a three-line table. Use only a 1.5 pt top rule, a 0.5 pt rule below the header row, and a 1.5 pt bottom rule. Remove left, right, vertical, and all other internal rules. Do not approximate this with gray gridlines or a generic table style.
-- Use Times New Roman 11 pt for all table headings, body cells, and notes unless an explicit journal template overrides it. Preserve the template's cell margins, paragraph spacing, line spacing, alignment, and table-caption style; do not shrink text to make an overwide table fit.
+- Use Times New Roman 11 pt for all table headings and body cells unless an explicit journal template overrides it. Preserve the template's cell margins, paragraph spacing, line spacing, alignment, and table-caption style; do not shrink text to make an overwide table fit.
 - Keep a table within the text width by revising labels, column widths, orientation, or table structure. Never solve overflow with unreadably small type.
 - The borderless two-cell display-equation container is a layout table, not a data table, and is exempt from the three-line rule.
 
@@ -37,6 +37,13 @@ When authoring a deliverable, copy the template and retain only the relevant par
 - Delivered files must not show black square markers in the left margin when Word's formatting marks are enabled. These usually indicate `keep with next`, `keep lines together`, or `page break before` paragraph properties.
 - Do not apply those pagination properties globally to Title, Heading, Caption, Table title, Reference, or body styles, and do not add them as direct formatting merely to force layout. Use the retained template's safe spacing and explicit section/page breaks where a break is genuinely required.
 - Run an OOXML preflight for `w:keepNext`, `w:keepLines`, and `w:pageBreakBefore`. Any occurrence that produces a visible left-margin square must be removed unless an explicitly supplied journal template requires that exact property.
+
+## Check placement, revision marks and notation
+
+- In an interleaved manuscript or SI, insert the figure or complete table group immediately after the paragraph that first discusses it, on the next page if needed. Follow a required end-placement format when applicable. Keep findings in Results. At sentence start use **Fig. 1** too. Cite the exact SI section, table or panel for each supported claim.
+- Leave one house-style line (12 pt) before the table title. Identify what follows the table by function. Decoding details take a bold **Note:** prefix plus a regular space, Times New Roman 10.5 pt (Chinese size five), 12 pt after. Keep design rationale and interpretation in normal prose. Bold only the caption label and identifier unless the supplied template requires more.
+- Use upright digits and physical units. Distinguish a unit from a variable by meaning. Apply the house italic operator treatment to ±, <, >, ≤, ≥ and ≠ as well as arithmetic signs in equations, unless the journal prescribes otherwise. Check actual math glyphs after Word rendering.
+- When highlighting is requested, mark complete changed words including hyphenation changes. Remove accidental standalone highlighted blanks, punctuation and partial words. Preserve intentional marks and requested colors. Keep accepted layout and live citation fields. Refresh on a working copy and compare field counts, visible citations and all response locators against the final paginated text. Never flatten the editable master.
 
 ## Equations
 

@@ -6,6 +6,12 @@ Plan the paper as a sequence of visual evidence. Before plotting, create a portf
 
 Panel count is evidence-driven. Build substantial multi-panel figures when complementary views are needed, but never add a panel merely to reach a count or split one weak chart into several cosmetic variants.
 
+## Preserve the visual argument during revision
+
+Inventory existing main and SI panels before editing. Record which approved layout, color meanings, chart or physical illustration to retain. A changed estimate alone does not require a redesign. Account for moved or retired evidence. Compare the previous export and candidate at identical print width. Use one contact sheet to spot unintended drift, then inspect individual assets at full size. Replace an ineffective repeated lollipop grid with a compact aligned comparison or shorten its height. Never infer a distribution from summary points.
+
+Open the relevant PNG in the visual guide, then identify which evidence relationship transfers. For Methods, sketch the actual object, transformation and measurable output with minimal labels. Trace every arrow, branch and join. Prefer small technical illustrations and visual alignment to numbered cards or paragraphs in boxes. Keep illustrated examples distinct from measured Results. Supply an editable vector source. For results verify axis limits against all displayed observations and intervals, consistent scales for direct comparison, matching insets and adequate space for keys.
+
 ## Methods framework and conceptual figures
 
 A Methods framework is allowed only when it explains a scientific or computational relation that prose cannot show as clearly. It must be designed as a publication figure, not as a generic slide diagram.
