@@ -56,6 +56,8 @@ Inspect the final DOCX structure and rendered pages, not only the source prose. 
 
 The visual reader and portfolio reviewer apply the [Figure Layout and Space Utilization Audit](figure-design.md#figure-layout-and-space-utilization-audit) to the final exports. Check horizontal and vertical gaps between panels independently of empty space inside axes. The publication-file reviewer repeats the check in the rendered manuscript and SI. Record coverage and outstanding failures separately.
 
+For every panel run the [intra-panel audit](figure-design.md#intra-panel-information-density-audit). Compare at equal print width, note any wasted area inside the axes and record the outcome separately from the inter-panel spacing check.
+
 ## Separate pre-submission check
 
 After integrating reviews and completing routine scientific, data, reference, language, and formatting checks, run the [Defensive Writing Audit](writing-and-contribution.md#defensive-writing-audit) on the final text. For a response-only task, apply the same pass to the author's replies and check them against the supplied revisions. Preserve reviewer quotations.

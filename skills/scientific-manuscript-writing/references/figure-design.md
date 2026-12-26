@@ -81,6 +81,17 @@ High information density means that most of the canvas carries readable evidence
 - Export with a tight bounding box only after checking that panel headers, map insets, color bars, scale bars, north arrows, and legend glyphs remain complete. A cropped character or symbol is a failure even when whitespace is reduced.
 - Preserve a clear hierarchy at thumbnail size and readable labels at final size. If density is achieved only by shrinking text, the layout has failed.
 
+## Intra-panel information density audit
+
+At the final layout audit, inspect each panel separately after tightening the gaps between neighbours. Identify the comparison, locate the actual observations and ask whether the assigned width and height help distinguish them. Look for isolated points on opposite margins, near-flat traces pinned to limits, long empty ranges and duplicated summaries.
+
+- Compare two exports at equal width and type size. Try a shorter row or a narrower summary column. Keep the smaller legible version if the same values, uncertainty and comparisons remain recoverable. Remove duplicate views before shrinking text.
+- Few endpoints can share a labelled strip or an aligned estimate and interval column beside a distribution. Use floating intervals for differences only when the endpoints share a scale and the span has meaning.
+- For counts, a small unit strip can replace a sparse axis when the denominator is clear. Label flow totals, reconcile every node and keep low counts distinct. For trajectories with long plateaus, shorten the row, align time axes and retain the full observation window.
+- Preserve meaningful gaps, including actual absence, a common zero, missing intervals, spatial distances and shared scales. Never crop valid extremes, break axes silently, invent observations or fill space with decoration. Recheck overlap, reading order and label clearance in the placed export.
+
+Record which panels were compressed, combined or retained and why. See the [three worked examples](figure-atlas.md#compact-multi-panel-figures).
+
 ## Panel occupancy, figure height, and spacing
 
 Audit the data envelope and the allocated panel rectangle separately. Sparse evidence must not be stretched across a large panel merely because the default subplot grid assigned that space.
@@ -172,6 +183,8 @@ Run this separate final pass for every main and supplementary figure after the l
 
 1. **Evidence and hierarchy.** Read the figure with its caption. Identify the decisive comparison and what each supporting panel contributes. Compare a candidate against the simplest valid view at the same width. Preserve a simple view if it communicates as much. Add a distribution, matched slice, decomposition, interval or inset only when the underlying observations support it. Keep the full range of material evidence.
 2. **Inter-panel spacing first.** Render at final width. For every horizontal and vertical neighbour, inspect the gap between the visible edges including titles, ticks, labels, annotations, legends and colour bars. Measure the widest unexplained horizontal and vertical gaps on the export. Compare the axes boxes with the occupied artwork. Fixed-aspect maps, round plots and 3D projections often leave empty space inside their boxes. Grid spacing alone cannot verify fit.
+Run the [intra-panel information density audit](#intra-panel-information-density-audit) on every panel before repacking.
+
 3. **Repack.** Recover horizontal space first. Let the main comparison span columns, fit a profile or marginal summary into a narrow strip, align related edges and share scales only for comparable quantities. Shorten sparse rows. Move repeated explanations to the caption. Adjust camera, aspect-preserving placement or neighbours before shrinking type. Preserve map distances, legible labels and whitespace needed to distinguish groups. Remove outer padding and internal voids separately.
 4. **Layer and colour check.** On white, try luminous, moderately muted fills with darker related strokes and neutral text. Test thin paths and broad areas separately. Use a hairline at ambiguous boundaries, a hollow marker for an actual crossing, or a linked section line for a plotted profile. Hide each extra layer and drop it if the reading is unchanged. Confirm identity across panels, readable grayscale and redundant cues for colour-dependent comparisons.
 5. **Reject and retest.** Inspect the entire figure at print size and magnify joins. Reject clipping, obscured evidence, unintentional collisions, ambiguous keys and avoidable gaps that force smaller data regions. Check every similar panel across the set. Re-export and compare at equal width, including the placed version when supplied. Record figure ID, measured gaps and locations, retained space rationale, corrections, retest and any unverified placement in the working report. Never print audit notes on the figure.

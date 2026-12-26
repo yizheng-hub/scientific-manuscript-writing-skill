@@ -19,6 +19,14 @@ Choose a page by the question below and open its PNG at the intended width. Page
 | [11 Scenarios](../assets/figure-atlas/11.png) | Which scenarios trade off, transfer or add up? Compare parallel axes, ribbons and decomposed change. | Comparable scores, conserved counts or additive components respectively. |
 | [12 Response surfaces](../assets/figure-atlas/12.png) | Where does a response peak? Link the surface, projected contours and three labelled slices. | A supported two-dimensional grid. Circles mark sampled maxima along each slice. |
 
+## Compact multi-panel figures
+
+These three additional examples use simulated image contrast in three channels with 60 matched observations per channel. Run one cell of the [compact notebook](../assets/compact-figures/plot.ipynb) in a scratch directory for each figure. It writes Focus1, Focus2 or Focus3 as PNG, PDF and SVG. The 65% criterion is illustrative.
+
+- [1 · Paired estimates and differences](../assets/compact-figures/Focus1.png). The top strip gives initial means and the adaptive minus fixed gap in percentage points. The central curves connect zero to final mean differences from a reference. Only endpoints encode values. The lower spans connect the two final means. Yellow marks the range of estimated crossover times.
+- [2 · Flows, counts and time](../assets/compact-figures/Focus2.png). Ribbon widths count matched observations by contrast class (%). Colour follows the reference class. Ribbons with at least 15 observations carry counts. Each strip contains 60 units sorted by status, with coloured units meeting the criterion. Shading below spans the difference in counts.
+- [3 · Distributions and aligned estimates](../assets/compact-figures/Focus3.png). Peak-normalized densities and individual ticks align with paired mean changes and 95% percentile intervals from 3,000 bootstrap resamples. The cumulative count and percentile columns show projected crossing times in minutes, including extrapolation past 60 minutes. Bottom traces show medians and 10th–90th percentiles. Purple denotes fixed focus and green adaptive focus.
+
 ## Reproduce a page
 
 Copy the notebook to an empty working directory. Install NumPy, SciPy and Matplotlib in a Jupyter environment with Times New Roman available. Run the cell numbered by N. Each cell simulates its own data from a fixed seed, draws the complete page and writes numbered PNG, PDF and SVG files. Repeated runs overwrite those names. PNG previews are 250 dpi. Use vector output or set the required resolution for publication. Example data, thresholds and palettes have no evidentiary role in a new study.

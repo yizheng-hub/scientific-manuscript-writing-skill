@@ -97,6 +97,12 @@ For the best result, provide the target journal and article type; current manusc
 
 Each page uses simulated data. Explore [maps and sections](skills/scientific-manuscript-writing/assets/figure-atlas/09.png), [correlation networks](skills/scientific-manuscript-writing/assets/figure-atlas/10.png) and [response surfaces](skills/scientific-manuscript-writing/assets/figure-atlas/12.png). Each independent cell regenerates a complete page as PNG, SVG and PDF. The [final layout audit](skills/scientific-manuscript-writing/references/figure-design.md#figure-layout-and-space-utilization-audit) checks spacing between panels at publication size.
 
+### Compact multi-panel examples
+
+[Compare paired estimates](skills/scientific-manuscript-writing/assets/compact-figures/Focus1.png) · [Trace counts across groups](skills/scientific-manuscript-writing/assets/compact-figures/Focus2.png) · [Align distributions with estimates](skills/scientific-manuscript-writing/assets/compact-figures/Focus3.png)
+
+The [design notes](skills/scientific-manuscript-writing/references/figure-atlas.md#compact-multi-panel-figures) explain how to reclaim space inside sparse panels. The [three-cell notebook](skills/scientific-manuscript-writing/assets/compact-figures/plot.ipynb) generates all data and graphics locally.
+
 ## Visual examples
 
 These three figures use synthetic data. [Read the design notes and example captions](skills/scientific-manuscript-writing/references/visual-exemplars.md) or [run the notebook](skills/scientific-manuscript-writing/assets/visual-exemplars/plot.ipynb). Each cell independently exports one figure as PNG, PDF and SVG.
