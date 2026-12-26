@@ -12,6 +12,8 @@ Inventory existing main and SI panels before editing. Record which approved layo
 
 Open the relevant PNG in the visual guide, then identify which evidence relationship transfers. For Methods, sketch the actual object, transformation and measurable output with minimal labels. Trace every arrow, branch and join. Prefer small technical illustrations and visual alignment to numbered cards or paragraphs in boxes. Keep illustrated examples distinct from measured Results. Supply an editable vector source. For results verify axis limits against all displayed observations and intervals, consistent scales for direct comparison, matching insets and adequate space for keys.
 
+Use the [atlas index](figure-atlas.md) before choosing a chart. Its six optional colour families pair sky blue with peach, mint with apricot, lilac with green, coral with blue, cyan with rose, and periwinkle with gold. Use the same colour for the same quantity across related figures. Derive stronger strokes for small marks. Reserve sequential lightness for ordered values and a diverging scale for a meaningful midpoint. Check the legend against the plotted values.
+
 ## Test the visual choice
 
 Ask what the reader must distinguish at the intended print width. Open the [worked examples](visual-exemplars.md#three-worked-data-figures). Compare two layouts using identical data, extents, units and unaffected panels. In C1 a locator and enlargement reveal nearby stations. In C2 a section line and aligned profile reveal a gradient. Select one when both would repeat the same finding. Label the section ends, direction and units. Trace each intersection back to the map. Keep the quantitative color scale free of illumination effects when comparing magnitudes.
@@ -163,6 +165,16 @@ These are hard defaults for this retained house style. An explicit target-journa
 - Keep axis lines, units, tick conventions, and comparable panel sizes consistent. Align same-row x labels and same-column y labels.
 - Reduce empty outer margins and panel gaps after preserving internal room for data and text. Tight layout means compact panel-to-panel spacing, not cramped content. Reject large unused regions caused by undersized panels, remote legends, or poorly chosen aspect ratios.
 - Derive related colors from a small set of semantic base hues: one hue family per metric, material, mechanism, or direction; use lightness, saturation, alpha, texture, or outline for scenarios and uncertainty. Do not assign a new unrelated color to every series.
+
+## Figure layout and space utilization audit
+
+Run this separate final pass for every main and supplementary figure after the last export and again at placement size. A compact panel can still sit in a wasteful layout.
+
+1. **Evidence and hierarchy.** Read the figure with its caption. Identify the decisive comparison and what each supporting panel contributes. Compare a candidate against the simplest valid view at the same width. Preserve a simple view if it communicates as much. Add a distribution, matched slice, decomposition, interval or inset only when the underlying observations support it. Keep the full range of material evidence.
+2. **Inter-panel spacing first.** Render at final width. For every horizontal and vertical neighbour, inspect the gap between the visible edges including titles, ticks, labels, annotations, legends and colour bars. Measure the widest unexplained horizontal and vertical gaps on the export. Compare the axes boxes with the occupied artwork. Fixed-aspect maps, round plots and 3D projections often leave empty space inside their boxes. Grid spacing alone cannot verify fit.
+3. **Repack.** Recover horizontal space first. Let the main comparison span columns, fit a profile or marginal summary into a narrow strip, align related edges and share scales only for comparable quantities. Shorten sparse rows. Move repeated explanations to the caption. Adjust camera, aspect-preserving placement or neighbours before shrinking type. Preserve map distances, legible labels and whitespace needed to distinguish groups. Remove outer padding and internal voids separately.
+4. **Layer and colour check.** On white, try luminous, moderately muted fills with darker related strokes and neutral text. Test thin paths and broad areas separately. Use a hairline at ambiguous boundaries, a hollow marker for an actual crossing, or a linked section line for a plotted profile. Hide each extra layer and drop it if the reading is unchanged. Confirm identity across panels, readable grayscale and redundant cues for colour-dependent comparisons.
+5. **Reject and retest.** Inspect the entire figure at print size and magnify joins. Reject clipping, obscured evidence, unintentional collisions, ambiguous keys and avoidable gaps that force smaller data regions. Check every similar panel across the set. Re-export and compare at equal width, including the placed version when supplied. Record figure ID, measured gaps and locations, retained space rationale, corrections, retest and any unverified placement in the working report. Never print audit notes on the figure.
 
 ## Zero-overlap gate
 

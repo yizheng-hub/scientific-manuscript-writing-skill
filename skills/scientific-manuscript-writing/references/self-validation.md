@@ -52,6 +52,10 @@ View all main and supplementary figures as one set. Reject repeated heatmap, spa
 
 Inspect the final DOCX structure and rendered pages, not only the source prose. Reject ordinary tables unless they use exactly three rules (1.5 pt top, 0.5 pt below the header, 1.5 pt bottom), no vertical or extra internal rules, and Times New Roman 11 pt. Treat borderless equation-layout tables as a separate exception. Reject any equation stored as an image, any display equation outside a borderless one-row two-column container, or missing/nonsequential `Eq. (n)` numbering. Reject supplementary naming other than `Fig. S1`, `Table S1`, and top-level heading `S1. [Topic]` cited as `Section S1`. Audit the first-citation sequence independently for supplementary figures, supplementary tables, and numbered SI sections; each sequence must introduce S1, S2, S3, ... without gaps or reversals. Audit Figure/Table/Section/panel cross-references for grammar and run-level bold boundaries, including regular-weight conjunctions. Reject pagination formatting that produces the prohibited black square markers in the Word left margin, while preserving clean rendered pagination. Compare paragraph spacing, line spacing, indentation, headings, captions, figures, and table geometry against the retained Word template and inspect every rendered page.
 
+## Final figure inspection
+
+The visual reader and portfolio reviewer apply the [Figure Layout and Space Utilization Audit](figure-design.md#figure-layout-and-space-utilization-audit) to the final exports. Check horizontal and vertical gaps between panels independently of empty space inside axes. The publication-file reviewer repeats the check in the rendered manuscript and SI. Record coverage and outstanding failures separately.
+
 ## Separate pre-submission check
 
 After integrating reviews and completing routine scientific, data, reference, language, and formatting checks, run the [Defensive Writing Audit](writing-and-contribution.md#defensive-writing-audit) on the final text. For a response-only task, apply the same pass to the author's replies and check them against the supplied revisions. Preserve reviewer quotations.

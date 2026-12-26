@@ -91,6 +91,12 @@ Agents that support automatic skill discovery may load it when a request clearly
 
 For the best result, provide the target journal and article type; current manuscript and SI; figures and captions; source data or verified result tables; analysis/plotting code; reference library; and any required Word or journal template. Missing evidence is marked for verification rather than invented.
 
+## Advanced scientific figure atlas
+
+[Browse the 12-page PDF](skills/scientific-manuscript-writing/assets/figure-atlas/Atlas.pdf) · [Choose a chart by question](skills/scientific-manuscript-writing/references/figure-atlas.md) · [Run the notebook](skills/scientific-manuscript-writing/assets/figure-atlas/plot.ipynb)
+
+Each page uses simulated data. Explore [maps and sections](skills/scientific-manuscript-writing/assets/figure-atlas/09.png), [correlation networks](skills/scientific-manuscript-writing/assets/figure-atlas/10.png) and [response surfaces](skills/scientific-manuscript-writing/assets/figure-atlas/12.png). Each independent cell regenerates a complete page as PNG, SVG and PDF. The [final layout audit](skills/scientific-manuscript-writing/references/figure-design.md#figure-layout-and-space-utilization-audit) checks spacing between panels at publication size.
+
 ## Visual examples
 
 These three figures use synthetic data. [Read the design notes and example captions](skills/scientific-manuscript-writing/references/visual-exemplars.md) or [run the notebook](skills/scientific-manuscript-writing/assets/visual-exemplars/plot.ipynb). Each cell independently exports one figure as PNG, PDF and SVG.

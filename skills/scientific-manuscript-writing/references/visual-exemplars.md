@@ -2,6 +2,8 @@
 
 Open the rendered PNG matching the task. Inspect it beside the best approved project figure at equal width. State which comparison, hierarchy and encoding the current data support and which should be dropped. If previews cannot be viewed, record this and do not claim a visual match. Use the SVG for editable geometry. All values and locations are invented. Never copy exemplar data into a study.
 
+Start with the [advanced figure atlas](figure-atlas.md) for 12 design families. Open its integrated [map](../assets/figure-atlas/09.png), [network](../assets/figure-atlas/10.png) or [response surface](../assets/figure-atlas/12.png) for examples of compact layouts. Inspect the notebook for six light palette families. The worked examples below offer additional choices for spatial and paired data.
+
 ## Three worked data figures
 
 Open [C1](../assets/visual-exemplars/C1.png) and [C2](../assets/visual-exemplars/C2.png) together for a spatial study. They use the same synthetic surface and 48 stations. The lower plots show linear fits with pointwise 95% intervals from 1,000 bootstrap resamples within each transect. The example illustrates layout. Choose a resampling design appropriate to the actual independent units and spatial dependence.

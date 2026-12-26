@@ -28,6 +28,8 @@ After filling a template, check actual replacement text, full-width figures and 
 
 For every figure, [test whether each element earns its space](references/figure-design.md#backgrounds-and-colour). Default to white. Remove layers that add no evidence or reading aid, even when data exist for them. Choose harmonious, distinguishable colours and preserve their meaning across the paper.
 
+For figure work, use the [12-page figure atlas](references/figure-atlas.md) to select and open the most relevant rendered example. Compare its information hierarchy against a simpler view. Plan the whole figure before assigning axes. Prioritize horizontal space between neighbouring panels. Before handoff run the [Figure Layout and Space Utilization Audit](references/figure-design.md#figure-layout-and-space-utilization-audit) for every main and SI figure.
+
 ## Core workflow
 
 1. Read the journal rules, template, research materials, data, code outputs, current figures, and references. Record missing or unverified inputs without inventing them.
