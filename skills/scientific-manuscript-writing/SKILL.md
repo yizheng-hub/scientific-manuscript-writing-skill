@@ -26,6 +26,8 @@ For spatial figures, compare [C1](assets/visual-exemplars/C1.png) with [C2](asse
 
 After filling a template, check actual replacement text, full-width figures and live fields using the [filled-copy check](references/word-template.md#filled-copy-check). Repeat after the final field update and pagination.
 
+For every figure, [test whether each element earns its space](references/figure-design.md#backgrounds-and-colour). Default to white. Remove layers that add no evidence or reading aid, even when data exist for them. Choose harmonious, distinguishable colours and preserve their meaning across the paper.
+
 ## Core workflow
 
 1. Read the journal rules, template, research materials, data, code outputs, current figures, and references. Record missing or unverified inputs without inventing them.

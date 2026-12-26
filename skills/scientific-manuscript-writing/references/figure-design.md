@@ -138,13 +138,25 @@ When valid coordinates, boundaries, networks, regions, or spatial exposure varia
 - Avoid pale basemaps with only a few highlighted polygons when the same information would be clearer as a focused extent or a data-rich spatial layer.
 - Comparable maps must share normalization and legend semantics. State when values are counts, rates, modeled surfaces, uncertainty, or residuals.
 
+## Backgrounds and colour
+
+At print size, hide each layer in turn, including contours, guides, annotations and insets. Remove it if readers can still locate the evidence, compare groups and judge uncertainty equally well. Leave breathing room. A measured background can imply an untested relationship. Exclude it when irrelevant to the question.
+
+Start on white. Use pale outlines for orientation where needed. Reserve background gradients for essential continuous measurements with a labelled scale and units where applicable. Review data strokes separately. Colour along a line may encode an ordered variable with a key. Transparent paths can reveal clustering. Overlap darkness alone cannot quantify density.
+
+Choose harmonious colours that remain distinguishable at print size. Keep approved mappings. For new categories, try either of the first two families below or use the third as an alternative. Use only as many hues as needed. Check thin strokes and overlaps in grayscale and under colour vision simulations.
+
+- Soft: `#86ADBF` `#8ABF77` `#65666B` `#BA9BD1`
+- Bright: `#78C0E9` `#54B359` `#F6AA4F` `#8374B4`
+- Alternative: `#426FA3` `#4BAC9B` `#DB696D` `#8766A4`
+
 ## House style
 
 These are hard defaults for this retained house style. An explicit target-journal rule or user-supplied figure template may override typography or panel-header syntax; record the override and apply it consistently across the complete figure set.
 
 - Times New Roman throughout every visible text element, including panel labels, titles, axes, ticks, annotations, legends, color bars, map labels, and inset labels. Default body labels: 11 pt; panel titles: 12 pt bold. If final-size constraints require 9/10 pt, change the entire figure set consistently rather than shrinking isolated figures.
 - Panel labels and titles must appear as one header in the exact form `(a) Title`, with lowercase sequential letters, parentheses, and one space. A bare `a`, a separated panel letter, or a title without its marker fails preflight. Align headers within rows/columns when their roles are parallel.
-- Use black regular text and coordinated low-saturation, color-blind-aware palettes. A useful starting family is muted blue `#5B8DB8`, teal-green `#4F9C91`, purple `#8C7AA9`, muted red `#D77A72`, ochre `#D5A94E`, and neutral gray `#A9B0B5`. Select only colors with defined semantics; do not use the full palette merely for variety. Pair red/green distinctions with shape, line, or texture cues.
+- Use black regular text and coordinated, colour-blind-aware palettes with a defined role for each colour. Pair red/green distinctions with shape, line, or texture cues.
 - Legends have no border. Prefer a transparent legend in genuine empty space or a reserved legend region; on a dense map, contour, or field, a compact neutral opaque or haloed background is allowed when it improves contrast without hiding evidence. Never cover data, labels, error bars, axes, or another panel.
 - A bubble-size legend must use the same area scaling as the plotted bubbles. Separate size and color legends when they encode different quantities.
 - Maps should be large enough to carry the spatial argument. A dominant map may occupy at least twice the area of one supporting panel. Use shared extent, normalization, and legend semantics for comparable maps. Inset maps need source boxes and connectors.
