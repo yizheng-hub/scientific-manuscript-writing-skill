@@ -33,6 +33,8 @@ Use this contract when figures are generated from `plot.ipynb` or an equivalent 
 - Preserve exact aspect ratios when placing the exported asset in Word. Never resize width and height independently.
 - Re-run the notebook from a clean kernel or environment, compare plotted values with the result ledger or source tables, and hash or version the delivered outputs when reproducibility matters.
 
+Keep the live title and legend handles in each multi-panel cell. Immediately before saving, call the [Matplotlib validator](figure-layout.md) at export size. Propagate LayoutError. Do not catch failures and continue or pass a reconstructed dummy figure. Log gaps and resolve review flags outside the manuscript.
+
 ## Notebook figure preflight
 
 For each cell, inspect the exported file at final physical size and fail it for any of the following:

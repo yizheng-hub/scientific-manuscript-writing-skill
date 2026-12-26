@@ -60,6 +60,8 @@ For every panel run the [intra-panel audit](figure-design.md#intra-panel-informa
 
 The visual reviewer must reconcile the panel inventory with the [mandatory redesign gate](figure-design.md#mandatory-redesign-gate). Block sign-off if any flagged panel lacks separate baseline and structural candidate renders, a matched-width comparison or a justified choice. Verify actual visual differences even when the script passes. A collision report or shorter canvas cannot substitute for this review.
 
+For every multi-panel graphic verify the [live layout report](figure-layout.md), title object identity, legend ownership and measured gaps. A skipped check or unavailable source must be recorded as unverified. Review the placed artwork again.
+
 ## Separate pre-submission check
 
 After integrating reviews and completing routine scientific, data, reference, language, and formatting checks, run the [Defensive Writing Audit](writing-and-contribution.md#defensive-writing-audit) on the final text. For a response-only task, apply the same pass to the author's replies and check them against the supplied revisions. Preserve reviewer quotations.

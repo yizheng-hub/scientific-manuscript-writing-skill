@@ -217,6 +217,10 @@ Run the [intra-panel information density audit](#intra-panel-information-density
 4. **Layer and colour check.** On white, try luminous, moderately muted fills with darker related strokes and neutral text. Test thin paths and broad areas separately. Use a hairline at ambiguous boundaries, a hollow marker for an actual crossing, or a linked section line for a plotted profile. Hide each extra layer and drop it if the reading is unchanged. Confirm identity across panels, readable grayscale and redundant cues for colour-dependent comparisons.
 5. **Reject and retest.** Inspect the entire figure at print size and magnify joins. Reject clipping, obscured evidence, unintentional collisions, ambiguous keys and avoidable gaps that force smaller data regions. Check every similar panel across the set. Re-export and compare at equal width, including the placed version when supplied. Record figure ID, measured gaps and locations, retained space rationale, corrections, retest and any unverified placement in the working report. Never print audit notes on the figure.
 
+## Live artist gate
+
+Run the [layout check](figure-layout.md) on each multi-panel figure. Use one actual Text artist for each complete header, with no separate panel marker. Declare the precise owners of each shared legend. Measure from the outermost rendered panel decorations to the facing legend edge. Require 4–8 pt for outside keys. Check inside keys for containment and clearance. Fix any failure and rerun before export.
+
 ## Zero-overlap gate
 
 At final publication size, inspect every panel for legend/data, legend/text, label/error-bar, title/panel, and adjacent-panel overlap; clipped labels, symbols, color bars, or annotations; inconsistent axes; excessive blank space; unreadable fonts after Word placement; distorted aspect ratio; inconsistent color meaning or duplicate legends; missing parentheses in panel headers; non-Times New Roman text; and internal audit terms, code names, failure labels, or process status.

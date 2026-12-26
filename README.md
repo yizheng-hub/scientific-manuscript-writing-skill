@@ -109,6 +109,10 @@ The [design notes](skills/scientific-manuscript-writing/references/figure-atlas.
 
 The [redesign workflow](skills/scientific-manuscript-writing/references/figure-design.md#mandatory-redesign-gate) requires a structurally different candidate when a panel wastes space. The [local review checker](skills/scientific-manuscript-writing/scripts/check_panel_review.py) assembles a side-by-side view and checks the review record. All three figures use synthetic data.
 
+### Check panel titles and legends
+
+The [Matplotlib layout validator](skills/scientific-manuscript-writing/scripts/validate_figure_layout.py) checks live panel title objects, legend ownership and external clearance in points. See the [three-panel example](skills/scientific-manuscript-writing/references/figure-layout.md) for a legend shared by two panels.
+
 ## Visual examples
 
 These three figures use synthetic data. [Read the design notes and example captions](skills/scientific-manuscript-writing/references/visual-exemplars.md) or [run the notebook](skills/scientific-manuscript-writing/assets/visual-exemplars/plot.ipynb). Each cell independently exports one figure as PNG, PDF and SVG.

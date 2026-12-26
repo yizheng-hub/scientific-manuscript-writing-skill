@@ -32,6 +32,8 @@ For figure work, use the [12-page figure atlas](references/figure-atlas.md) to s
 
 For sparse panels, inspect the [compact examples](references/figure-atlas.md#compact-multi-panel-figures) and run the [intra-panel check](references/figure-design.md#intra-panel-information-density-audit). Size each panel by the comparison it supports. Apply the [mandatory redesign gate](references/figure-design.md#mandatory-redesign-gate) to every main and SI panel. Block sign-off on any trigger until a structurally different export, matched comparison and documented choice exist. A shorter or recoloured copy alone fails.
 
+Before exporting any multi-panel Matplotlib figure, run the [live layout validator](references/figure-layout.md). Require one Text object per complete panel header and a measured 4–8 pt external legend gap to its declared panel group. A failure blocks approval. Inspect the rendered export as well.
+
 ## Core workflow
 
 1. Read the journal rules, template, research materials, data, code outputs, current figures, and references. Record missing or unverified inputs without inventing them.
