@@ -30,7 +30,7 @@ For every figure, [test whether each element earns its space](references/figure-
 
 For figure work, use the [12-page figure atlas](references/figure-atlas.md) to select and open the most relevant rendered example. Compare its information hierarchy against a simpler view. Plan the whole figure before assigning axes. Prioritize horizontal space between neighbouring panels. Before handoff run the [Figure Layout and Space Utilization Audit](references/figure-design.md#figure-layout-and-space-utilization-audit) for every main and SI figure.
 
-For sparse panels, inspect the [compact examples](references/figure-atlas.md#compact-multi-panel-figures) and run the [intra-panel check](references/figure-design.md#intra-panel-information-density-audit). Size each panel by the comparison it supports. Test a shorter rendering at the same width and type size before sign-off.
+For sparse panels, inspect the [compact examples](references/figure-atlas.md#compact-multi-panel-figures) and run the [intra-panel check](references/figure-design.md#intra-panel-information-density-audit). Size each panel by the comparison it supports. Apply the [mandatory redesign gate](references/figure-design.md#mandatory-redesign-gate) to every main and SI panel. Block sign-off on any trigger until a structurally different export, matched comparison and documented choice exist. A shorter or recoloured copy alone fails.
 
 ## Core workflow
 

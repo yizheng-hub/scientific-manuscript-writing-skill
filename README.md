@@ -103,6 +103,12 @@ Each page uses simulated data. Explore [maps and sections](skills/scientific-man
 
 The [design notes](skills/scientific-manuscript-writing/references/figure-atlas.md#compact-multi-panel-figures) explain how to reclaim space inside sparse panels. The [three-cell notebook](skills/scientific-manuscript-writing/assets/compact-figures/plot.ipynb) generates all data and graphics locally.
 
+### Coastal dune examples
+
+[Spatial profiles](skills/scientific-manuscript-writing/assets/dune-figures/Fig1.png) · [Storm phases](skills/scientific-manuscript-writing/assets/dune-figures/Fig2.png) · [Paired effects](skills/scientific-manuscript-writing/assets/dune-figures/Fig3.png) · [Reproducible notebook](skills/scientific-manuscript-writing/assets/dune-figures/plot.ipynb)
+
+The [redesign workflow](skills/scientific-manuscript-writing/references/figure-design.md#mandatory-redesign-gate) requires a structurally different candidate when a panel wastes space. The [local review checker](skills/scientific-manuscript-writing/scripts/check_panel_review.py) assembles a side-by-side view and checks the review record. All three figures use synthetic data.
+
 ## Visual examples
 
 These three figures use synthetic data. [Read the design notes and example captions](skills/scientific-manuscript-writing/references/visual-exemplars.md) or [run the notebook](skills/scientific-manuscript-writing/assets/visual-exemplars/plot.ipynb). Each cell independently exports one figure as PNG, PDF and SVG.

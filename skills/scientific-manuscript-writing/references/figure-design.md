@@ -81,11 +81,39 @@ High information density means that most of the canvas carries readable evidence
 - Export with a tight bounding box only after checking that panel headers, map insets, color bars, scale bars, north arrows, and legend glyphs remain complete. A cropped character or symbol is a failure even when whitespace is reduced.
 - Preserve a clear hierarchy at thumbnail size and readable labels at final size. If density is achieved only by shrinking text, the layout has failed.
 
+## Mandatory redesign gate
+
+Screen every panel of every main and SI figure before sign-off. Inventory its ID, comparison, number of independent summaries, shared groups and the reason any large gap matters. Flag any of the following, even if there are no collisions.
+
+- A standalone estimate plot has only a handful of estimates (always trigger at six or fewer, including points with intervals). Count estimates, not underlying replicates or plotted strokes. Also flag aligned rows already shown by a neighbouring distribution.
+- Values hug the limits or a plateau leaves most of the plotting region unused. A scale chosen for another group can cause this. Flag a wide empty interior even if the outermost points span the whole axis.
+- Two panels duplicate a comparison, share categories that could be aligned, or use a full axis for numbers that fit in an adjacent strip.
+
+For **each trigger**, require all of the following before marking the figure ready.
+
+1. Export the baseline and a **structural** alternative using identical observations, estimands, uncertainty, final width and type size. Change how the evidence is organized. Overlay the interval on the source distribution and align exact values by row, combine paired endpoints, or split a compressed phase into labelled ranges. See [dune examples 2 and 3](figure-atlas.md#coastal-dune-examples). Resizing, recolouring or adjusting whitespace alone cannot clear a trigger.
+2. Inspect both complete renders side by side. Check values, order, direction, scales, zero, extreme values, denominators and interval endpoints. Test whether the reader can distinguish the key difference at print size. Preserve shared scales for direct distance comparisons. If scales change, label each range and supply aligned numbers for cross-panel comparisons.
+3. Choose the more compact legible view that preserves the inference. Retain the original only with a specific loss demonstrated in the alternative, such as hiding interval overlap. Record both paths, panel ID, trigger, structural change, tradeoff and choice privately. Repeat for every comparable panel after a revision. A missing comparison, unresolved collision or dropped evidence blocks final sign-off. Return a labelled draft when blocked.
+
+### Check comparison evidence
+
+With Python and Pillow, run the following from the skill directory using private scratch paths. First run without the review option to generate a side-by-side PNG. The pending-review exit code is 2. Inspect the board, complete the JSON and rerun with the option. Use one record per flagged panel. Keep these files out of the paper and public repository.
+
+```sh
+python scripts/check_panel_review.py original.png candidate.png board.png --review review.json
+```
+
+```json
+{"panel":"3b","trigger":"Five intervals repeat adjacent groups","structural_change":"Move intervals to the densities and align numerical limits","choice":"candidate","tradeoff":"The aligned values preserve exact limits and the overlaid intervals retain the visual comparison","matched_data":true,"matched_type_size":true,"evidence_preserved":true,"legible":true}
+```
+
+The checker rejects absent or identical renders and incomplete records. It cannot infer scientific validity, detect all sparse panels or decide whether a different image is structurally different. Verify these visually. Where Python is unavailable, retain the same two exports, comparison and review record manually.
+
 ## Intra-panel information density audit
 
 At the final layout audit, inspect each panel separately after tightening the gaps between neighbours. Identify the comparison, locate the actual observations and ask whether the assigned width and height help distinguish them. Look for isolated points on opposite margins, near-flat traces pinned to limits, long empty ranges and duplicated summaries.
 
-- Compare two exports at equal width and type size. Try a shorter row or a narrower summary column. Keep the smaller legible version if the same values, uncertainty and comparisons remain recoverable. Remove duplicate views before shrinking text.
+- Apply the mandatory redesign gate above. Refine row height and summary width after structural comparison. Keep the smaller legible version if the same values, uncertainty and comparisons remain recoverable. Remove duplicate views before shrinking text.
 - Few endpoints can share a labelled strip or an aligned estimate and interval column beside a distribution. Use floating intervals for differences only when the endpoints share a scale and the span has meaning.
 - For counts, a small unit strip can replace a sparse axis when the denominator is clear. Label flow totals, reconcile every node and keep low counts distinct. For trajectories with long plateaus, shorten the row, align time axes and retain the full observation window.
 - Preserve meaningful gaps, including actual absence, a common zero, missing intervals, spatial distances and shared scales. Never crop valid extremes, break axes silently, invent observations or fill space with decoration. Recheck overlap, reading order and label clearance in the placed export.

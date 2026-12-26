@@ -6,6 +6,8 @@ Start with the [advanced figure atlas](figure-atlas.md) for 12 design families. 
 
 For a sparse comparison, open the [compact figure series](figure-atlas.md#compact-multi-panel-figures). Check whether direct values, grouped intervals or unit strips can recover space while preserving the comparison.
 
+For compressed ranges or isolated interval marks inspect the [coastal dune series](figure-atlas.md#coastal-dune-examples) before designing a structural comparison.
+
 ## Three worked data figures
 
 Open [C1](../assets/visual-exemplars/C1.png) and [C2](../assets/visual-exemplars/C2.png) together for a spatial study. They use the same synthetic surface and 48 stations. The lower plots show linear fits with pointwise 95% intervals from 1,000 bootstrap resamples within each transect. The example illustrates layout. Choose a resampling design appropriate to the actual independent units and spatial dependence.

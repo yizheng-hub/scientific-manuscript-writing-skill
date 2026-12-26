@@ -58,6 +58,8 @@ The visual reader and portfolio reviewer apply the [Figure Layout and Space Util
 
 For every panel run the [intra-panel audit](figure-design.md#intra-panel-information-density-audit). Compare at equal print width, note any wasted area inside the axes and record the outcome separately from the inter-panel spacing check.
 
+The visual reviewer must reconcile the panel inventory with the [mandatory redesign gate](figure-design.md#mandatory-redesign-gate). Block sign-off if any flagged panel lacks separate baseline and structural candidate renders, a matched-width comparison or a justified choice. Verify actual visual differences even when the script passes. A collision report or shorter canvas cannot substitute for this review.
+
 ## Separate pre-submission check
 
 After integrating reviews and completing routine scientific, data, reference, language, and formatting checks, run the [Defensive Writing Audit](writing-and-contribution.md#defensive-writing-audit) on the final text. For a response-only task, apply the same pass to the author's replies and check them against the supplied revisions. Preserve reviewer quotations.

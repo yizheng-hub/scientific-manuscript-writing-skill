@@ -1,0 +1,6 @@
+# Simulated coastal storms
+**Fig. 1 | Simulated bare dune at a peak wave height of 2.5 m.** (a) Initial elevation and (b) erosion depth after 24 h. Dashed lines locate (c–e) the three sections. Max indicates maximum depth lost within each section. The imposed erosion surface integrates to the first bare run at this height per metre of shore.
+
+**Fig. 2 | Time course of 80 simulated storm pairs at 2.5 m.** (a) Wave height, (b) loss rate and (c) cumulative loss. Lines show medians and bands span the 10th to 90th percentiles. (d–f) Phase losses for bare and vegetated (Veg.) dunes in cubic metres per metre. Each point is one run. Thick segments span quartiles, thin segments span the 10th to 90th percentiles and white dots mark medians. The middle phase uses a wider linear range. Compare medians numerically across phases.
+
+**Fig. 3 | Simulated paired reductions over 24 h.** (a) Bare minus vegetated loss per metre of shore, peak-normalized densities and 80 individual ticks per height. (b) Mean and 95% confidence interval (CI) in the units of (a). (c) Paired difference divided by bare loss, in percent. Diamonds and lines in (a) and (c) show means and percentile intervals from 4,000 paired bootstrap samples within each height. The model imposes a height-dependent vegetation effect.
