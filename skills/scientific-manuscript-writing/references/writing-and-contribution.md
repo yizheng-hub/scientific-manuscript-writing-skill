@@ -114,6 +114,19 @@ When an adverse finding reveals a trade-off or boundary, explain how it changes 
 
 Record coverage and exceptions privately. For each flagged passage, note location, purpose, decision (keep, revise, move, or delete), and the evidence or disclosure preserved. Reread revised paragraphs in sequence and verify that comparisons, uncertainty, causal strength, adverse findings, and response locations still agree across files. A justified phrase may remain. An omitted disclosure or an unanswered reviewer concern blocks sign-off.
 
+## Structural defensive writing, evidence weight and narrative balance
+
+Run this audit even when every sentence sounds neutral. Read the main text alone, then compare the full package.
+
+1. Map each headline claim to its decisive comparison. Mark paragraph functions internally as discovery or method advance, direct support, validation or sensitivity, reproducibility detail, or scope. Compare prominence in headings, paragraph openings and endings, figure area and repeated mentions with the consequence for the claim. A validation study may itself be the contribution. No fixed word quotas.
+2. Ask what a reader would infer if the evidence disappeared. Keep findings that change direction, magnitude, uncertainty, applicability or the decision beside the affected claim. Give complete supporting checks in SI with a precise pointer. Keep a matched comparator, denominator and material contrary outcomes together. Apply the same rule to favorable and unfavorable results.
+3. Trace discrepancies through outcome, population, scale, time window and downstream use. Identify the test showing whether the conclusion changes. Agreement on one outcome cannot establish another. If the link remains unknown, narrow the claim or request the smallest decisive check. Never infer global failure or robustness from an isolated discrepancy.
+4. Check for paragraphs ordered by reviewer anxiety, repeated scope reminders, caveat endings and defensive detours. Give each fact a primary home. Repeat only for a distinct reader need. State defining assumptions in Methods and observations in Results. Usually reserve two or three sentences at the end of Discussion for shared limitations. Preserve essential qualifications locally. Exclude troubleshooting history while disclosing consequential changes.
+5. For each reviewer question, answer directly, give the relevant comparison and its implication, then point to a verified revision or explain why no change was made. A list of extra work or a bare SI pointer cannot answer a substantive question. Check that the reply and manuscript support the same inference.
+6. In the internal report distinguish threats to validity, changes to interpretation, missing documentation and presentation issues. Separate optional suggestions and hypothetical concerns from observed defects. Explain what remains supported and what is unresolved. Recommend extra analysis only for a named decision it could change.
+
+Freeze both independent reports before integration. Resolve differences against the evidence. Block sign-off for a misleading main-only reading, displaced central contribution or unanswered material objection. Recheck the edited passages in all files and repeat both reads after changes to claims or emphasis.
+
 ## Final Scientific Writing Audit
 
 Run a separate editorial pass on the actual delivery text after integrating reviews and completing the Defensive Writing Audit. Cover the title, abstract, headings, body, captions, notes, SI, Highlights, cover letter and author replies wherever supplied. Protect reviewer quotations. For review-only work, propose changes without altering files. A partial edit covers the requested text and accessible context only.

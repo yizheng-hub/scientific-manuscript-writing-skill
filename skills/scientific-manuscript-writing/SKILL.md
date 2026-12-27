@@ -43,6 +43,8 @@ Before exporting any multi-panel Matplotlib figure, run the [live layout validat
 5. Build Title, Abstract, Introduction, Discussion, SI, captions, and any cover letter around the same contribution. Keep claims, numbers, terminology, units, colors, and numbering synchronized.
 6. For a full manuscript or journal-ready package, run the required cold-read roles as separate agents or isolated contexts when orchestration is available; do not blend them into one simulated multi-role review. Integrate only after independent reports are frozen, fix supported issues, and repeat affected technical, field-expert, reader, visual, and publication-file checks until they pass.
 
+   For final writing review, require independent reports from the Scientific contribution editor and the Evidence and narrative balance reviewer under [self-validation](references/self-validation.md). Apply the [structural defensive writing audit](references/writing-and-contribution.md#structural-defensive-writing-evidence-weight-and-narrative-balance) across the main text, SI and any response. Resolve material omissions and misplaced emphasis before sign-off.
+
 7. After integrating edits, complete the dedicated writing audit on the delivery version. Reopen affected checks after any correction. Keep review notes outside the manuscript.
 
 8. Treat each reported defect as a prompt to check the entire comparable population across the in-scope manuscript, SI and submission files. Find the cause, repair every confirmed instance, preserve approved work, then repeat the scan on the delivery version. For Word deliverables complete the [Final Word Typography and Publication Audit](references/word-template.md#final-word-typography-and-publication-audit).
