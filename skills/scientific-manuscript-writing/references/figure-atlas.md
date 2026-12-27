@@ -2,6 +2,20 @@
 
 [Browse all 12 pages](../assets/figure-atlas/Atlas.pdf) · [Open the notebook](../assets/figure-atlas/plot.ipynb)
 
+## Paired-site examples
+
+[Spatial comparison](../assets/paired-sites/fig1.png) · [Time series](../assets/paired-sites/fig2.png) · [Paired effects](../assets/paired-sites/fig3.png) · [Notebook](../assets/paired-sites/plot.ipynb) · [Simulated observations](../assets/paired-sites/trial.csv)
+
+Run from `assets/paired-sites` with Times New Roman, Matplotlib, NumPy, pandas and SciPy. Each code cell reads the same fictional 96-site dataset and produces one complete PNG and PDF. Each site contains two plots of 80 seedlings followed for 13 weeks including baseline.
+
+1. Align northing bands with the map and distinguish site values from means. The small symbols retain variation within each band.
+2. Pair time series with differences calculated within sites. Ribbons show the middle half of sites. The lower whiskers span the 10th to 90th percentiles.
+3. Use this example for inward ticks and math spacing. Compare observed ranges with equal spans and a group-centred label. Place correlations inside the axes. Align a distribution with one symbol per site and show how many improved. Each diamond represents a mean paired difference with a 95% t interval assuming independent sites.
+
+The first two examples retain their original outward ticks for comparison. Apply the third example’s short inward ticks to new Cartesian panels.
+
+## Original atlas
+
 Choose a page by the question below and open its PNG at the intended width. Pages 09, 10 and 12 show integrated figures. Other pages compare simpler views on the left with alternatives on the right. Carry forward the treatment that helps readers make the comparison. Do not reproduce the gallery headings or paired layout in a paper by default.
 
 | Page | Question and design choice | Evidence needed |

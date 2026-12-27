@@ -81,6 +81,25 @@ High information density means that most of the canvas carries readable evidence
 - Export with a tight bounding box only after checking that panel headers, map insets, color bars, scale bars, north arrows, and legend glyphs remain complete. A cropped character or symbol is a failure even when whitespace is reduced.
 - Preserve a clear hierarchy at thumbnail size and readable labels at final size. If density is achieved only by shrinking text, the layout has failed.
 
+## Preserve the composition and improve the evidence inside it
+
+Freeze an approved panel arrangement, ordering, comparison population and measurement window before borrowing a visual detail. Test any structural alternative against that baseline. Use external examples for local encodings only. The manuscript rules control typography, numbering, spacing, legends and final validation.
+
+- For an association, consider raw observations, an estimate over observed support, an uncertainty band and a concise statistic. State its definition and assumptions. Preserve common scales. Do not extrapolate a line into empty space.
+- For matched comparisons, show individual differences behind a distinct mean and interval. Align rows with counts or precise estimates where this saves reading effort. Keep the unit of replication explicit. Distinguish site spread from uncertainty in a mean.
+- Allocate height by occupied rows and label clearance. Test a tighter version for short categorical panels. Inspect the gap from the title ink to the axes and first marks as well as the space between panels. Start at 3–5 pt title padding and adjust for top ticks. Check at final width. Preserve breathing room for error bars and annotations.
+- Reject a layer if it duplicates another without improving interpretation, hides marks or requires shrinking the type. Record preferences separately for the whole composition and individual panels. Do not turn a local preference into a global style change.
+
+Keep data tables out of figure panels. Convert counts into a unit chart or proportions into a scaled graphic. Align shared categories and allow clear space from the title to the first mark. Retain necessary exact values as direct annotations or in a separate editable table.
+
+Inspect unused axis tails and preserve all points and uncertainty. For aligned panels consider equal-width ranges with clearly labelled shifted limits when absolute positions need not match. Center a shared label across its full group. Place statistics inside verified clear space. Use italic variables and operators (=, ≈, −) with upright digits per house style. Check actual rendered fonts. Match the left and bottom spines on comparable Cartesian panels and label the quantity each axis measures.
+
+### Tick and math typography check
+
+Use short inward major ticks on both axes of new Cartesian panels. Start at 2.2 pt long, 0.6 pt wide with 3 pt label padding. Check boundary observations, bands, zero lines and annotations at print size. Shorten ticks or adjust limits first. If inward ticks still cover evidence, document the exception and keep comparable panels consistent. Avoid pushing data away from meaningful bounds.
+
+Use mathematical relation spacing for equals and approximately equal. In Matplotlib MathText use `\approx` where a literal ≈ looks cramped. Do not type padding spaces. Verify actual rendered glyphs for variables, operators and upright digits. Inspect signs separately. Use Pearson r only when appropriate. Avoid displaying rounded negative zero.
+
 ## Mandatory redesign gate
 
 Screen every panel of every main and SI figure before sign-off. Inventory its ID, comparison, number of independent summaries, shared groups and the reason any large gap matters. Flag any of the following, even if there are no collisions.

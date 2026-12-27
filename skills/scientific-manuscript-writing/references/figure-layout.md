@@ -2,6 +2,8 @@
 
 For a new or revised multi-panel Matplotlib figure, run [validate_figure_layout.py](../scripts/validate_figure_layout.py) after layout and before export. Use the source Figure with an Agg-compatible renderer. The validator draws the canvas. Keep the plotting logic in the notebook. Put the skill's scripts directory on the Python import path for preflight, or include the validation code in the notebook. This is a check on live objects. A PNG cannot prove object identity.
 
+The validator flags visible outward or bidirectional major ticks on Cartesian axes for review. Use short inward ticks on new plots. Resolve warnings at the final printed width or record an evidence-based exception. Earlier approved exemplars may retain outward ticks.
+
 ## Required declarations
 
 - Pass every main panel as an ordered (Axes, Text) pair. Preserve the Text returned by set_title or a single equivalent call. Each must contain the full header, including one lowercase letter in parentheses and exactly one ordinary space. Never concatenate split artists for validation. Titles must be bold Times New Roman, normally 12 pt. For the compact house profile pass title_pt=10 and body_pt=9. Supply auxiliary axes such as colour bars through auxiliary. Never hide a data panel there.

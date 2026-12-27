@@ -26,6 +26,15 @@ class LayoutTests(unittest.TestCase):
             )
             self.ps.append((a, t))
 
+    def test_tick_direction_review(self):
+        for ax in self.ax:
+            ax.tick_params(direction="in")
+        self.ax[1].tick_params(axis="y", direction="out")
+        self.ax[2].tick_params(direction="out", length=0)
+        report = validate_figure_layout(self.f, self.ps)
+        self.assertEqual([s for s in report["review"] if "inward" in s],
+                         ["b: check y major ticks against inward default"])
+
     def tearDown(self):
         plt.close(self.f)
         self.rc.__exit__(None, None, None)

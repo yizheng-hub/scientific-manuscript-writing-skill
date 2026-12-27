@@ -121,6 +121,22 @@ def validate_figure_layout(
             == "Times New Roman"
         )
 
+    # Review visible Cartesian marks only. Historical plates may retain outward ticks.
+    for letter, ax in zip(ascii_lowercase, axes):
+        if ax.name != "rectilinear" or not ax.axison:
+            continue
+        for axis in (ax.xaxis, ax.yaxis):
+            if not axis.get_visible():
+                continue
+            lo, hi = sorted(axis.get_view_interval())
+            if any(
+                lo <= tick.get_loc() <= hi and tick.get_visible()
+                and tick.get_tickdir() != "in"
+                and any(line.get_visible() and line.get_markersize() > 0
+                        for line in (tick.tick1line, tick.tick2line))
+                for tick in axis.get_major_ticks()
+            ):
+                review.append(f"{letter}: check {axis.axis_name} major ticks against inward default")
     boxes = {}
     for letter, (ax, t) in zip(ascii_lowercase, panels):
         if (

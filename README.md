@@ -91,6 +91,14 @@ Agents that support automatic skill discovery may load it when a request clearly
 
 For the best result, provide the target journal and article type; current manuscript and SI; figures and captions; source data or verified result tables; analysis/plotting code; reference library; and any required Word or journal template. Missing evidence is marked for verification rather than invented.
 
+## Paired-site figure examples
+
+[Spatial comparison](skills/scientific-manuscript-writing/assets/paired-sites/fig1.png) · [Weekly trajectories](skills/scientific-manuscript-writing/assets/paired-sites/fig2.png) · [Paired differences](skills/scientific-manuscript-writing/assets/paired-sites/fig3.png) · [Reproduce the figures](skills/scientific-manuscript-writing/references/figure-atlas.md#paired-site-examples)
+
+![Paired treatment differences at simulated sites](skills/scientific-manuscript-writing/assets/paired-sites/fig3.png)
+
+The [optional AgentFigureGallery integration](skills/scientific-manuscript-writing/references/figure-gallery.md) searches a local reference library, learns from explicit choices on public candidates and checks rendered figures. The notebook and built-in atlas work independently. Third-party previews and personal preferences stay outside the repository.
+
 ## Advanced scientific figure atlas
 
 [Browse the 12-page PDF](skills/scientific-manuscript-writing/assets/figure-atlas/Atlas.pdf) · [Choose a chart by question](skills/scientific-manuscript-writing/references/figure-atlas.md) · [Run the notebook](skills/scientific-manuscript-writing/assets/figure-atlas/plot.ipynb)
