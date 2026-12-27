@@ -15,7 +15,7 @@ When authoring a deliverable, copy the template and retain only the relevant par
 ## Filled-copy check
 
 1. Test template changes on a disposable copy. Replace an abstract and a body paragraph and insert full-width inline figures in both the main text and SI. Confirm ordinary text remains black, upright Times New Roman. Check for direct formatting on replacement runs, inherited title rules, picture borders and padding paragraphs. Replace only the intended text. Preserve native math, superscripts, bookmarks and field boundaries.
-2. Introduce each SI item where it first supports the main claim. In the SI, introduce Table S1 in context before its title. Use a nonbreaking space between a label and its number where needed. Keep conjunctions in regular weight. Recheck callouts after renumbering.
+2. Introduce each SI item where it first supports the main claim. In the SI, introduce Table S1 in context before its title. Use one ordinary space between a label and its number. Keep conjunctions in regular weight. Recheck callouts after renumbering.
 3. Retain intentional section boundaries. Remove hard page breaks used to position sample content. Repaginate the filled copy and inspect every page for isolated headings, detached captions, split rows, blank pages, clipping and continuous review line numbers. Adjust layout without changing the scientific meaning. Repeat on the final document.
 4. Test a live bookmark reference in a copy. Check the target, displayed value and formatting after refreshing fields in Word. If a citation manager is used, refresh citations and bibliography with that manager in a working copy. Compare the citation order, field integrity and bibliography with the source. A successful REF update verifies only that field. Report any unavailable manager or untested refresh explicitly.
 
@@ -41,9 +41,12 @@ When authoring a deliverable, copy the template and retain only the relevant par
 
 ## Paragraph pagination markers
 
-- Delivered files must not show black square markers in the left margin when Word's formatting marks are enabled. These usually indicate `keep with next`, `keep lines together`, or `page break before` paragraph properties.
-- Do not apply those pagination properties globally to Title, Heading, Caption, Table title, Reference, or body styles, and do not add them as direct formatting merely to force layout. Use the retained template's safe spacing and explicit section/page breaks where a break is genuinely required.
-- Run an OOXML preflight for `w:keepNext`, `w:keepLines`, and `w:pageBreakBefore`. Any occurrence that produces a visible left-margin square must be removed unless an explicitly supplied journal template requires that exact property.
+### Final Native Word Editing Quality Audit
+
+1. Open the final DOCX in desktop Word. Inspect with Show All on and off. Require zero left-margin squares and zero nonbreaking spaces. A clean PDF or hidden marks cannot waive either failure.
+2. Use ordinary U+0020 spaces in prose, names, references, labels and units. Reject U+00A0, U+202F, U+2007, zero-width layout tricks and padding with repeated spaces. Preserve real degree signs, math, superscripts, fields and bookmarks. Keep authors in one naturally wrapping paragraph separated by commas and ordinary spaces. Avoid forced wrapping. Check intentional address and signature lines individually.
+3. Clear enabled keepNext, keepLines, pageBreakBefore and suppressAutoHyphens in direct formatting, defaults and both style files. Check inheritance and all stories including tables, text boxes, notes, headers and footers. Explicit off overrides are safe. Fix stranded headings and split captions with template spacing, reflow or purposeful section breaks. Never reinstate a prohibited mark.
+4. After any edit or citation refresh, save, close, reopen and repeat across all files. Run scripts/validate_docx.py --native-only on every final Word file and the full validator on template-based manuscripts and SI. Repair at the source and rerun both checks. The focused check cannot certify publication formatting or actual Word appearance. Record the two Word views and each check separately. Report unavailable checks as unverified.
 
 ## Check placement, revision marks and notation
 

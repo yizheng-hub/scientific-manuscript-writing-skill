@@ -203,9 +203,45 @@ def validate_cross_references(paragraph, index: int, styles_by_id, errors: list[
             )
 
 
-def validate(path: Path, *, review=True) -> list[str]:
+def native_editing_errors(archive):
+    """Inspect original text, including field results, before whitespace normalization."""
+    errors = []
+    for part in archive.namelist():
+        if not part.startswith("word/") or not part.endswith(".xml"):
+            continue
+        root = ET.fromstring(archive.read(part))
+        for flag in ("keepNext", "keepLines", "pageBreakBefore", "suppressAutoHyphens"):
+            count = sum(toggle_is_on(node) for node in root.iter(q("w", flag)))
+            if count:
+                errors.append(f"{part}: {count} enabled w:{flag} (left-margin black square risk)")
+        # Scan text and field instructions separately from XML indentation.
+        text = "".join(root.itertext())
+        for char in ("\u00a0", "\u202f", "\u2007", "\u200b", "\u2060", "\ufeff"):
+            if char in text:
+                errors.append(f"{part}: {text.count(char)} forbidden U+{ord(char):04X}")
+        for i, para in enumerate(root.iter(q("w", "p")), 1):
+            visible = "".join((node.text or "") if node.tag == q("w", "t") else "|"
+                              for node in para.iter() if node.tag in {
+                                  q("w", "t"), q("m", "t"), q("w", "tab"), q("w", "br"), q("w", "drawing")
+                              })
+            if "  " in visible:
+                errors.append(f"{part} paragraph {i}: consecutive spaces")
+            style = attr(para.find("w:pPr/w:pStyle", NS), "val")
+            if style not in {"CoverAddress", "CoverSignoff"} and (
+                para.find(".//w:cr", NS) is not None or any(
+                    attr(br, "type") in (None, "textWrapping") for br in para.iter(q("w", "br"))
+                )
+            ):
+                errors.append(f"{part} paragraph {i}: manual line break")
+    return errors
+
+
+def validate(path: Path, *, review=True, native_only=False) -> list[str]:
     errors: list[str] = []
     with zipfile.ZipFile(path) as archive:
+        errors.extend(native_editing_errors(archive))
+        if native_only:
+            return errors
         document = ET.fromstring(archive.read("word/document.xml"))
         styles = ET.fromstring(archive.read("word/styles.xml"))
         extra = {name: ET.fromstring(archive.read(name)) for name in archive.namelist()
@@ -219,11 +255,6 @@ def validate(path: Path, *, review=True) -> list[str]:
             if current.tag == tag:
                 return True
         return False
-
-    for scope_name, root in (("styles", styles), ("document", document)):
-        for flag in ("keepNext", "keepLines", "pageBreakBefore"):
-            if root.findall(f".//w:{flag}", NS):
-                errors.append(f"{scope_name} contains w:{flag}, which can create a left-margin black square")
 
     for root_name, root in [("styles", styles), ("document", document), *extra.items()]:
         parents = {child: node for node in root.iter() for child in node}
@@ -529,14 +560,14 @@ def validate(path: Path, *, review=True) -> list[str]:
 
 def main() -> int:
     review = "--no-line-numbers" not in sys.argv[1:]
-    paths = [arg for arg in sys.argv[1:] if arg != "--no-line-numbers"]
+    paths = [arg for arg in sys.argv[1:] if arg not in {"--no-line-numbers", "--native-only"}]
     if not paths:
-        print("usage: validate_docx.py [--no-line-numbers] FILE.docx [FILE.docx ...]", file=sys.stderr)
+        print("usage: validate_docx.py [--native-only] [--no-line-numbers] FILE.docx [FILE.docx ...]", file=sys.stderr)
         return 2
     failed = False
     for raw_path in paths:
         path = Path(raw_path)
-        errors = validate(path, review=review)
+        errors = validate(path, review=review, native_only="--native-only" in sys.argv[1:])
         if errors:
             failed = True
             print(f"FAIL {path}")

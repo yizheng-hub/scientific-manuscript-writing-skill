@@ -36,6 +36,36 @@ class PublicationTests(unittest.TestCase):
     def test_template(self):
         self.assertEqual(validate(TEMPLATE), [])
 
+    def test_editing_marks(self):
+        for flag in ("keepNext", "keepLines", "pageBreakBefore", "suppressAutoHyphens"):
+            for value in ("1", "off"):
+                with self.subTest(flag=flag, value=value):
+                    buf = io.BytesIO()
+                    with zipfile.ZipFile(TEMPLATE) as src, zipfile.ZipFile(buf, "w") as dst:
+                        for name in src.namelist():
+                            data = src.read(name)
+                            if name == "word/stylesWithEffects.xml":
+                                root = ET.fromstring(data)
+                                ET.SubElement(root.find(".//w:pPr", NS), q("w", flag), {q("w", "val"): value})
+                                data = ET.tostring(root)
+                            dst.writestr(name, data)
+                    self.assertEqual(any(flag in e for e in validate(buf)), value == "1")
+
+    def test_raw_story_text(self):
+        for mark in "\u00a0\u202f\u2007\u200b\u2060\ufeff":
+            buf = io.BytesIO()
+            with zipfile.ZipFile(TEMPLATE) as src, zipfile.ZipFile(buf, "w") as dst:
+                for name in src.namelist():
+                    dst.writestr(name, src.read(name))
+                dst.writestr("word/header99.xml", (
+                    f'<w:hdr xmlns:w="{NS["w"]}"><w:p><w:pPr><w:keepNext/></w:pPr>'
+                    f'<w:r><w:t>Fig.&#{ord(mark)};1  A</w:t><w:br/></w:r></w:p></w:hdr>'
+                ))
+            for mode in (True, False):
+                errors = validate(buf, native_only=mode)
+                for issue in (f"U+{ord(mark):04X}", "manual line break", "consecutive spaces", "keepNext"):
+                    self.assertTrue(any("header99" in e and issue in e for e in errors), issue)
+
     def test_all_sections(self):
         missing = altered("document", ".//w:lnNumType", None, None)
         self.assertEqual(sum("continuous line" in e for e in validate(missing)), 2)
@@ -76,7 +106,7 @@ class PublicationTests(unittest.TestCase):
                 self.assertFalse(toggle_is_on(run.find("w:rPr/w:i", NS)))
         paragraphs = doc.findall(".//w:p", NS)
         text = ["".join(t.text or "" for t in p.findall(".//w:t", NS)) for p in paragraphs]
-        text = [t.replace("\u00a0", " ") for t in text]
+        self.assertNotIn("\u00a0", "".join(text))
         main = text[:text.index("Supplementary Information for")]
         self.assertTrue(any("Table S1" in t for t in main))
         table = next(i for i,t in enumerate(text) if t.startswith("Table S1 |"))
