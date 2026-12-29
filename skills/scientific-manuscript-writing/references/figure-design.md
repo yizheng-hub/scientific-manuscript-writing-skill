@@ -22,6 +22,27 @@ For paired data, start with the within-pair contrast. D adds marginal distributi
 
 Use a muted hue per scientific role, a restrained accent for the focal comparison and thin neutral reference lines. Reserve strong contrast for data. Remove card frames, decorative gradients, simulated shadows and repeated icons. Inspect the export beside its reference at equal width, then inspect labels, symbols, axes, margins and legend clearance at full resolution and in the final document.
 
+## Render and compare
+
+1. Inspect the raw data and the full figure set. Identify the comparison that is hard to see. Choose distinct colour roles, muted but separable fills and redundant shapes. Test the palette across the set at print size. Where repeated line panels conceal variation, compare intervals, paired changes or conditional distributions estimated from actual observations. Preserve shared scales for comparisons. Never invent a distribution or force variety when matched traces win.
+2. Render at least two whole plates at matched width and type. A current approved or supplied baseline counts. Change the evidence encoding or reading structure materially. Recolouring and changing margins alone fail. Compare equal peers with a different arrangement when hierarchy is uncertain. For frameworks compare the process with a state transition. Generate flat orthographic technical assets. Reject stock characters, fake depth, shadows, gradients and inconsistent geometry. Trace the same object before and after each change.
+3. Open both renders side by side and inspect the entire set. Identify a concrete gain and cost for each choice. Measure plotting area, unused margins and internal gaps. Inspect extremes, uncertainty, clipping, keys and colour meaning. Repair weaknesses, render again and repeat until clear. Keep the stronger version, even when simpler.
+4. In a private folder per plate save original.png, candidate.png, final.png (exact selected copy) and decision.json. Include the fields required by check_panel_review.py, plus hierarchy, labels, visual_difference, final_recheck and original_sha256 and candidate_sha256 from the reviewed PNG bytes. Use choice original or candidate. Run the --plate check after the last export. Reopen the final PDF independently. The script detects missing files, pixel duplicates and stale decisions. The reviewer must verify meaningful structural change and genuine visual inspection. Preserve per-panel review requirements.
+
+## Adaptive layout decision
+
+The agent owns two separate decisions for each figure. Read the intended finding, caption and underlying observations, ranges, intervals and group sizes first. If no claim is supplied, infer only what the data support. Keep a short local record of the evidence, competing layouts, measured effect, chosen version and reason. Never put this record in the paper.
+
+1. **Which panel, if any, needs priority?** Identify the panel a reader would need to verify the main claim. Remove it mentally. If the claim still stands equally well, several panels jointly establish it, or larger marks would just enlarge empty space, use peers. If a unique panel shows a consequential feature that is hard to resolve (such as separated intervals, a spatial boundary or dense trajectories), render both a peer grid and a larger version of that panel. Keep enlargement only when it resolves that feature without making supporting evidence harder to compare. Letter, number of marks and the longest title do not establish priority.
+2. **Which labels consume shared space?** Measure the widest visible labels and the limiting margin across each aligned group. Check both axes, headings, keys and annotations. Compare a single line with a meaningful break when it can release space. Keep units, sign and value together. A group name and its sample count can occupy separate lines if row pitch allows. If crowded, try a common axis label, a shared key or a defined shorter term. Preserve every necessary distinction and count. Reallocate freed space to the aligned grid and measure actual plot gain. Keep one line if another label still sets the margin, line breaks slow reading or no space is recovered.
+3. **Choose the whole figure.** Compare at fixed print width, data, scales and font sizes. Reject clipping, collisions, misleading emphasis, lost data or any violation of existing figure rules. Among admissible layouts prioritize accurate comparison, legibility and then useful space in both directions. Revisit hierarchy after text reflow and labels after resizing. Stop when both decisions survive a complete fresh inspection. If no version works, restructure or split the evidence and repeat.
+
+## Establish hierarchy before allocating space
+
+Start with equal peers. Align actual plotting rectangles, independent of label length. Match left axes, vertical centre lines and widths within columns, and top, bottom, horizontal centre lines and heights within rows. In a regular grid use equal cells. If one panel carries the principal inference and needs more space, compare the equal version with an enlarged version at identical print width. Record what becomes clearer. Any letter may lead. Keep supporting peers aligned and retain the equal version if the benefit is unclear.
+
+Use restrained flat scientific line art, no ornamental depth or photorealism. Set all text including keys, ticks and numerical labels in black. Reserve colour in text for essential emphasis only. Move sample or design notes into the caption if they compete with marks.
+
 ## Methods framework and conceptual figures
 
 A Methods framework is allowed only when it explains a scientific or computational relation that prose cannot show as clearly. It must be designed as a publication figure, not as a generic slide diagram.
@@ -32,6 +53,17 @@ A Methods framework is allowed only when it explains a scientific or computation
 - Stage letters inside boxes are not panel labels. A single schematic may use unlettered stages; a genuinely multi-panel framework must place the exact `(a) Title`, `(b) Title`, ... headers outside the panel content.
 - Use restrained semantic color, consistent line weight, direct connectors, and a clear reading path. Arrows may not cross text, boxes, or each other without a routing reason.
 - Apply the same Times New Roman typography, final-size legibility, compactness, caption, and zero-overlap gates as data figures. Reject a framework that looks like presentation software even when its content is technically correct.
+
+### Illustration workflow
+
+Apply this sequence to new and redrawn Methods schematics. For a small correction to approved artwork, preserve unaffected objects.
+
+1. Write the inputs, transformations, outputs and directed links privately. Mark parallel paths, joins, feedback and independent validation. Identify what each illustration must explain. Remove any object that merely decorates a stage.
+2. Before PowerPoint, use image generation to compose a complete academic reference on white. Show recognizable scientific objects, a clear focal transformation and consistent scale, viewpoint and lighting. Reserve quiet space for labels. Use abstract descriptions that exclude private text and data. Never generate quantitative traces, measured imagery or results as illustrations.
+3. Inspect the render at column width against the link list. Trace each path in both directions. Check that a reader can locate the starting point, tell parallel inputs from sequential steps and identify the output without reading paragraphs. Redesign and regenerate until correct. Freeze this reference before producing assets.
+4. Use the frozen image as the visual reference for each separate image-generation call. Request one isolated object per transparent PNG with true alpha, consistent perspective and no text, numbers, arrows, matte or border. Inspect edges on light and dark grounds. Regenerate clipped objects, baked checkerboards and inconsistent scales.
+5. Only now assemble the scene in PowerPoint. Place each object independently. Re-enter every label as editable Times New Roman text and equations as editable math. Native connectors may show verified dependencies. Never draw the subject with native shapes, paste the entire reference as a slide, hide generated labels with overlays or substitute repeated cards. Any measured inset must come from the plotting notebook.
+6. Reopen the PPTX, move and restore a sample object and edit a label. Compare the exported figure to the frozen reference and verify all links, endpoints, text, crops and spacing at publication size. Keep the reference, alpha assets, editable source and final export locally. If generation or assembly is unavailable, identify the missing stage and provide a labelled partial deliverable. Never silently fall back to a slide flowchart.
 
 ## Choose the graphic from the scientific relation
 
@@ -107,6 +139,11 @@ Screen every panel of every main and SI figure before sign-off. Inventory its ID
 - A standalone estimate plot has only a handful of estimates (always trigger at six or fewer, including points with intervals). Count estimates, not underlying replicates or plotted strokes. Also flag aligned rows already shown by a neighbouring distribution.
 - Values hug the limits or a plateau leaves most of the plotting region unused. A scale chosen for another group can cause this. Flag a wide empty interior even if the outermost points span the whole axis.
 - Two panels duplicate a comparison, share categories that could be aligned, or use a full axis for numbers that fit in an adjacent strip.
+
+- Two or more bar panels dominate at least half the figure, small bar groups occupy full-size panels, or several equally weighted panels repeat the same comparison. Inspect the whole figure even if each axis passes separately.
+- One colour changes meaning across panels without a clear local key, heavy strokes or fills overwhelm small differences, or a detached legend creates a wide empty band. Compare a lighter, consistent role-based palette at print size. Use shape or line style as a second cue. Fix colours in both structural candidates.
+
+**Worked failure pattern.** A trend plus three equally sized bar charts can hide the main contrast. Test a wide trajectory with an aligned signed-difference strip, a paired comparison of totals with component changes, and compact aligned rows for category contrasts. For a share compared with a benchmark, show each estimate and its baseline on one scale with a short connector. Keep the benchmark visible. Do not invent distributions, intervals or smooth values from a few summaries. Preserve a stacked view if composition is central and the alternative obscures totals. Review the complete plate alongside the closest approved exemplar at matched width.
 
 For **each trigger**, require all of the following before marking the figure ready.
 

@@ -26,6 +26,39 @@ class LayoutTests(unittest.TestCase):
             )
             self.ps.append((a, t))
 
+    def test_repeated_curves(self):
+        for ax in self.ax:
+            ax.plot([0, 1, 2], [1, 2, 3])
+        report = validate_figure_layout(self.f, self.ps)
+        self.assertIn("Repeated curves", report["redesign_required"][0])
+
+    def test_label_tradeoff(self):
+        ax = self.ax[1]
+        ax.set_yticks([.2, .8], ["Low (120)", "High (140)"])
+        before = validate_figure_layout(self.f, self.ps)
+        self.assertTrue(any("b: compare y" in x for x in before["redesign_required"]))
+        ax.set_yticklabels(["Low\n(120)", "High\n(140)"])
+        after = validate_figure_layout(self.f, self.ps)
+        self.assertLess(after["panel_space_pt"]["b"]["y_label_pt"],
+                        before["panel_space_pt"]["b"]["y_label_pt"])
+        self.assertFalse(any("b: compare y" in x for x in after["redesign_required"]))
+        ax.set_yticks([.4, .45], ["Low\n(120)", "High\n(140)"])
+        with self.assertRaisesRegex(LayoutError, "overlapping y tick labels"):
+            validate_figure_layout(self.f, self.ps)
+
+    def test_peer_alignment_and_primary(self):
+        validate_figure_layout(self.f, self.ps, peer_grid=["abc"])
+        self.ax[2].set_position(self.ax[2].get_position().translated(0, .02))
+        with self.assertRaisesRegex(LayoutError, "Peer alignment"):
+            validate_figure_layout(self.f, self.ps, peer_grid=["abc"])
+        validate_figure_layout(self.f, self.ps, peer_grid=["ab"], primary="c")
+
+    def test_annotation_on_error_bar(self):
+        self.ax[0].errorbar([.25], [.55], yerr=[.35])
+        self.ax[0].text(.25, .75, "Sample", ha="center")
+        with self.assertRaisesRegex(LayoutError, "annotation overlaps data"):
+            validate_figure_layout(self.f, self.ps)
+
     def test_tick_direction_review(self):
         for ax in self.ax:
             ax.tick_params(direction="in")
@@ -34,6 +67,21 @@ class LayoutTests(unittest.TestCase):
         report = validate_figure_layout(self.f, self.ps)
         self.assertEqual([s for s in report["review"] if "inward" in s],
                          ["b: check y major ticks against inward default"])
+
+    def test_sparse_and_repeated_bars_require_comparison(self):
+        self.ax[0].bar(range(3), [1, 2, 3])
+        self.ax[1].barh(range(8), range(8))
+        hidden = self.ax[2].bar([0], [1])
+        hidden.patches[0].set_visible(False)
+        report = validate_figure_layout(self.f, self.ps)
+        self.assertEqual(len(report["redesign_required"]), 2)
+        self.assertIn("3 visible bars", report["redesign_required"][0])
+        self.assertIn("bar panels a, b ", report["redesign_required"][1])
+        self.assertTrue(set(report["redesign_required"]).issubset(report["review"]))
+
+    def test_single_large_bar_panel(self):
+        self.ax[0].bar(range(7), range(7))
+        self.assertEqual(validate_figure_layout(self.f, self.ps)["redesign_required"], [])
 
     def tearDown(self):
         plt.close(self.f)

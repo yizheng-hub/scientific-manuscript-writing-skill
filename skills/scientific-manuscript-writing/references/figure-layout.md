@@ -4,6 +4,18 @@ For a new or revised multi-panel Matplotlib figure, run [validate_figure_layout.
 
 The validator flags visible outward or bidirectional major ticks on Cartesian axes for review. Use short inward ticks on new plots. Resolve warnings at the final printed width or record an evidence-based exception. Earlier approved exemplars may retain outward ticks.
 
+## Redesign before approval
+
+A nonempty `report["redesign_required"]` blocks final sign-off. Draft rendering remains available to produce the [matched alternatives](figure-design.md#mandatory-redesign-gate). Review the actual exports and run `check_panel_review.py` for each flagged comparison, including the full plate when flagged. The live check counts visible Matplotlib bar patches, including stacked components. It cannot infer independent estimates, semantic colour conflicts or visual quality. Inspect these even when the list is empty.
+
+## Measured label pressure
+
+Read `panel_space_pt` for the plotting width, height, widest y tick and tallest x tick in points. A tick dimension above one fifth of its corresponding plot dimension triggers a required comparison. This is a screening heuristic. Never wrap automatically or treat a smaller ratio as approval. Visible major tick labels that intersect on the same axis or extend beyond the canvas block export. Inspect the entire aligned group, including secondary axes, manually. Follow the [adaptive decision](figure-design.md#adaptive-layout-decision) even below the threshold.
+
+## Peer geometry
+
+Declare rows with `peer_grid=["ab","cd"]` for four equal peers. For an exceptional enlarged D above or below three peers use `primary="d", peer_grid=["abc"]`. For a leading A beside a column use `primary="a", peer_grid=["b","c","d"]`. Use actual reading order. Every peer must occur once. A missing declaration requires manual review and a documented reason for irregular geometry. Compare both edges in each column and row within 0.5 pt on the drawn canvas. Also inspect equal cell sizes across the regular grid. The script checks axes annotations against text and common marks including error bars. Inspect image pixels, fills, custom artists, displaced spines and final vector exports separately.
+
 ## Required declarations
 
 - Pass every main panel as an ordered (Axes, Text) pair. Preserve the Text returned by set_title or a single equivalent call. Each must contain the full header, including one lowercase letter in parentheses and exactly one ordinary space. Never concatenate split artists for validation. Titles must be bold Times New Roman, normally 12 pt. For the compact house profile pass title_pt=10 and body_pt=9. Supply auxiliary axes such as colour bars through auxiliary. Never hide a data panel there.
@@ -44,7 +56,7 @@ y = min(b.y0 for b in boxes) - 6 * fig.dpi / 72
 anchor = fig.transFigure.inverted().transform((x, y))
 key = fig.legend(owners[0].lines, ["Observed", "Estimated"], loc="upper center",
                  bbox_to_anchor=anchor, borderaxespad=0, borderpad=0, frameon=False, ncol=2)
-report = validate_figure_layout(fig, panels, {key: (owners, "bottom")})
+report = validate_figure_layout(fig, panels, {key: (owners, "bottom")}, peer_grid=["abc"])
 print(report)
 fig.savefig("layout-example.png", dpi=fig.dpi)
 ```

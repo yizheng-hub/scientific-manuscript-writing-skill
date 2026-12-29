@@ -62,6 +62,16 @@ Inspect the final DOCX structure and rendered pages, not only the source prose. 
 
 Check shared label alignment, axis tails, visible error intervals, tick direction and clearance from boundary marks. Check mathematical spacing and signs at print size. Compare the whole composition and local statistical detail independently. Move embedded tables into editable documents and use a measured graphic in their place.
 
+For a Methods illustration, require the reviewed full reference, isolated alpha assets, editable recomposition and a verified path-by-path comparison. For data figures inspect the matched structural comparison and every unresolved redesign trigger. Reject colour-role conflicts, decorative complexity and equally weighted sparse panels even when geometry passes.
+
+For each figure, verify the agent recorded both [layout decisions](figure-design.md#adaptive-layout-decision). Challenge an enlarged panel against the scientific claim and inspect the limiting labels across aligned panels. Require measured plot gain or a specific legibility benefit for reflow. Reopen the alternatives at equal print width. Reject an unexamined default, even after a clean automated report.
+
+Check every plate folder with `check_panel_review.py --plate DIRECTORY`. Confirm the alternatives visibly differ in structure or evidence encoding and the final choice resolves the recorded problem. Inspect repeated chart families across figures even if no automated flag fired.
+
+## Repeat the complete figure review
+
+Record hierarchy, justification for any enlargement, dimensions, alignment and collision results at draft, after every change, and again on each exported and placed figure. Keep the last two passes. Inspect all panels at publication size and zoom in on dense regions. Check text against text, text against all marks (including whiskers and caps), and objects against each other, including arrows, labels, legends, crops and panel boundaries. Verify black text unless intentional emphasis is documented. Preserve intentional data intersections only when legible. Any failure restarts the whole review. An automated pass alone cannot certify the final image.
+
 ## Final figure inspection
 
 When [local gallery search](figure-gallery.md) is available, check the recorded design choices against the actual previews. Inspect the final render and individual sparse panels. Confirm that no external reference displaced the house rules or added unsupported content. Record any unavailable check.

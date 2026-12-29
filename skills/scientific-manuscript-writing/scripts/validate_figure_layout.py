@@ -8,6 +8,7 @@ from string import ascii_lowercase
 import numpy as np
 from matplotlib import font_manager
 from matplotlib.collections import PathCollection
+from matplotlib.container import BarContainer
 from matplotlib.legend import Legend
 from matplotlib.text import Text
 from matplotlib.transforms import Bbox
@@ -60,7 +61,7 @@ def _data_hit(ax, box, renderer):
 
 
 def validate_figure_layout(
-    fig, panels, legends=None, *, title_pt=12, body_pt=11, auxiliary=()
+    fig, panels, legends=None, *, title_pt=12, body_pt=11, auxiliary=(), peer_grid=None, primary=None
 ):
     """Raise LayoutError on failure. Return measurements and visual-review flags.
 
@@ -88,6 +89,24 @@ def validate_figure_layout(
         raise LayoutError(
             "Declare all visible axes, including auxiliary color bars and insets"
         )
+    by_id = dict(zip(ascii_lowercase, axes))
+    if primary is not None and primary not in by_id:
+        raise LayoutError("Unknown primary panel")
+    if peer_grid is None:
+        if len(axes) > 1:
+            review.append("Declare peer_grid for alignment or document a specialist layout")
+    else:
+        rows = list(peer_grid)
+        ids = [key for row in rows for key in row]
+        if (not ids or len(set(map(len, rows))) != 1 or len(ids) != len(set(ids))
+                or set(ids) != set(by_id) - {primary}):
+            raise LayoutError("Declare each peer exactly once in a rectangular grid")
+        for groups, edges in [(rows, ("y0", "y1")), (zip(*rows), ("x0", "x1"))]:
+            for group in groups:
+                for edge in edges:
+                    values = [getattr(by_id[key].bbox, edge) for key in group]
+                    if max(values) - min(values) > .5 * pt:
+                        issues.append(f"Peer alignment {''.join(group)}: {edge} differs by >0.5 pt")
     visible = [a for a in fig.findobj(Legend) if a.get_visible()]
     if set(legends) != set(visible):
         raise LayoutError("Declare every visible legend with its owners and side")
@@ -137,7 +156,25 @@ def validate_figure_layout(
                 for tick in axis.get_major_ticks()
             ):
                 review.append(f"{letter}: check {axis.axis_name} major ticks against inward default")
+    redesign = []
+    curves = [k for k, ax in by_id.items() if any(
+        line.get_visible() and line.get_linestyle() not in ("None", "", " ")
+        and len(line.get_xdata()) >= 3 for line in ax.lines)]
+    if len(curves) >= 3 and 2 * len(curves) >= len(axes):
+        redesign.append(f"Repeated curves {','.join(curves)}: compare a different encoding")
+    bar_panels = []
+    for letter, ax in zip(ascii_lowercase, axes):
+        bars = [patch for group in ax.containers if isinstance(group, BarContainer)
+                for patch in group.patches if patch.get_visible()]
+        if not bars:
+            continue
+        bar_panels.append(letter)
+        if len(bars) <= 6:
+            redesign.append(f"{letter}: {len(bars)} visible bars, compare a compact alternative")
+    if len(bar_panels) >= 2 and 2 * len(bar_panels) >= len(panels):
+        redesign.append(f"Figure: bar panels {', '.join(bar_panels)} require a whole-figure comparison")
     boxes = {}
+    space = {}
     for letter, (ax, t) in zip(ascii_lowercase, panels):
         if (
             not isinstance(t, Text)
@@ -157,6 +194,31 @@ def validate_figure_layout(
             or t.get_weight() not in ("bold", "heavy", 700, 800, 900)
         ):
             issues.append(f"{letter}: check title family, size and bold weight")
+        # Compare the cost of labels with usable plot space at final print size.
+        space[letter] = dict(width_pt=round(ax.bbox.width / pt, 2),
+                             height_pt=round(ax.bbox.height / pt, 2))
+        for side, labels, dim, extent in (
+            ("y", ax.get_yticklabels(), "width", ax.bbox.width),
+            ("x", ax.get_xticklabels(), "height", ax.bbox.height),
+        ):
+            bounds = [texts[label] for label in labels if label in texts]
+            cost = max((getattr(box, dim) for box in bounds), default=0)
+            space[letter][side + "_label_pt"] = round(cost / pt, 2)
+            if cost > .20 * extent:
+                redesign.append(f"{letter}: compare {side} label layout and reclaim {dim}")
+            if any(a.overlaps(b) for a, b in combinations(bounds, 2)):
+                issues.append(f"{letter}: overlapping {side} tick labels")
+            if any(not fig.bbox.padded(.01).contains(*point)
+                   for box in bounds for point in box.get_points()):
+                issues.append(f"{letter}: clipped {side} tick labels")
+        for label in ax.texts:
+            if label is t or label not in texts:
+                continue
+            box = texts[label].padded(.5 * pt)
+            if _data_hit(ax, box, renderer):
+                issues.append(f"{letter}: annotation overlaps data")
+            if any(box.overlaps(ob) for other, ob in texts.items() if other is not label):
+                issues.append(f"{letter}: annotation overlaps text")
         tb = texts[t]
         if tb.x1 < ax.bbox.x0 or tb.x0 > ax.bbox.x1 or tb.y0 < ax.bbox.y1 - 0.2 * pt:
             issues.append(f"{letter}: header outside its panel or inside plot")
@@ -285,9 +347,12 @@ def validate_figure_layout(
             for p in artist.get_window_extent(renderer).get_points()
         ):
             issues.append("Header or legend clipped by figure boundary")
+    review.extend(redesign)
     if issues:
         raise LayoutError("\n".join(dict.fromkeys(issues)))
     return {
+        "panel_space_pt": space,
+        "redesign_required": redesign,
         "aligned_pair_gaps_pt": panel_gaps,
         "legend_gaps_pt": gaps,
         "review": list(dict.fromkeys(review)),

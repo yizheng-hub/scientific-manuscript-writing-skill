@@ -34,7 +34,33 @@ def check(record):
             raise ValueError(f"Unconfirmed review: {field}")
 
 
+def verify_plate(folder, record):
+    """Bind the decision to the exact rendered candidates and final PNG."""
+    from hashlib import sha256
+    check(record)
+    for field in ("hierarchy", "labels", "visual_difference", "final_recheck"):
+        if not str(record.get(field, "")).strip():
+            raise ValueError(f"Missing decision: {field}")
+    seen = set()
+    for key in ("original", "candidate"):
+        path = folder / (key + ".png")
+        with Image.open(path) as im:
+            seen.add((im.size, sha256(im.convert("RGB").tobytes()).digest()))
+        if sha256(path.read_bytes()).hexdigest() != record.get(key + "_sha256"):
+            raise ValueError("Render changed. Repeat visual review.")
+    if len(seen) != 2:
+        raise ValueError("Duplicate candidates")
+    if (folder / "final.png").read_bytes() != (folder / (record["choice"] + ".png")).read_bytes():
+        raise ValueError("Final differs from reviewed choice")
+
+
 if __name__ == "__main__":
+    import sys
+    if sys.argv[1:2] == ["--plate"]:
+        folder = Path(sys.argv[2])
+        verify_plate(folder, json.loads((folder / "decision.json").read_text(encoding="utf-8-sig")))
+        print("Reviewed plate verified")
+        sys.exit(0)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("original", type=Path)
     parser.add_argument("candidate", type=Path)
