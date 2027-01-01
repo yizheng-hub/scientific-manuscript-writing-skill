@@ -21,6 +21,26 @@ def check(root, plan):
         for native in (False, True):
             errors.extend(validate(file, review=plan.get("line_numbers", True), native_only=native))
     plates = plan.get("plates", {})
+    manifests = plan.get("frameworks", {})
+    decks = set()
+    for key, name in manifests.items():
+        from check_framework import verify
+        try:
+            manifest = (root/name).resolve()
+            if root.resolve() not in manifest.parents:
+                raise ValueError("Nonlocal framework manifest")
+            cache = Path.home()/".codex"/"generated_images"
+            if not cache.is_dir():
+                raise ValueError("Independent generation cache unavailable. Provenance unverified")
+            deck, export = verify(manifest, cache)
+            if key not in plates or export != (root/plates[key]).resolve():
+                raise ValueError("Framework export differs from requested plate")
+            decks.add(deck)
+        except (KeyError, ValueError, OSError, TypeError) as exc:
+            errors.append(f"Framework {key}: {exc}")
+    for deck in root.glob("*.pptx"):
+        if not deck.name.startswith("~$") and deck.resolve() not in decks:
+            errors.append(f"Unverified PPTX: {deck.name}")
     if plates:
         review = root / plan.get("review", "REVIEW")
         for key, name in plates.items():

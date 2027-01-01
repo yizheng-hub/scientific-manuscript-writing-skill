@@ -10,7 +10,7 @@ ROUTES = {
     "si": ([5,7,10,11,12], "si-and-captions", "Follow first citation order. Read the SI as an independent narrative."),
     "response": ([2,3,4,5], "writing-and-contribution", "Map each request to answer, evidence and final location."),
     "figure": ([7,8,9,10,13], "figure-design figure-layout visual-exemplars plot-notebook", "Render three colour trials per selected structure per references/composite.md, use figure_palette.groups(), check_palette(fig) before and check_render(path) after each PNG export. Prepare sources before rendering, compare alternatives and verify the set."),
-    "framework": ([7,8,9,10], "figure-design figure-layout visual-exemplars", "Generate a reference, separate transparent assets and editable labels. Verify the arrows."),
+    "framework": ([7,8,9,10], "figure-design figure-layout visual-exemplars", "Read references/framework.md and run check_framework.py. Generate a reference, separate transparent assets and editable labels. Verify the arrows."),
     "word": ([5,10,14], "word-template", "Use the supplied DOCX as the base. Check XML, native editing and final pages."),
     "review": ([15,16], "self-validation", "Freeze independent reports before integration. Repeat affected checks on final files.")
 }
