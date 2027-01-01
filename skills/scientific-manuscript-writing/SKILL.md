@@ -1,65 +1,50 @@
 ---
 name: scientific-manuscript-writing
 description: Develop, revise, audit, and format scientific manuscripts, Supplementary Information, responses to reviewers, captions, figures, and publication Word files. Use for evidence-led storytelling, contribution framing, defensive writing audits, cross-document consistency, or journal-ready visual design. Do not use for ordinary reports, essays, or administrative documents.
+metadata:
+  version: "2.4.0"
 ---
 
-# Scientific Manuscript Writing
+# Scientific Manuscript Writing 2.4
 
-Turn the supplied evidence into a clear scientific claim, a figure-led evidence chain, a self-contained Supplementary Information document, and publication-ready files. Follow the target journal and supplied templates first. Never transfer project-specific terms, results, or assumptions into a new study.
+Before designing any figure read references/composite.md. Complete its colour trials on the chosen structure before delivery. Use scripts/figure_palette.py for every plot. Select from G01–G20 using groups(), 44 exact colours. Use opaque fills. Check both live artists and rendered PNGs. Its SVG swatches are binding wherever older examples suggest alternatives. Read the complete writing instructions for text, including references/operating-rules.md, references/writing-and-contribution.md and the full write work order.
 
-## Route the task
+## First analysis step
 
-- For writing, establish the documented problem or unresolved scientific observation before choosing a method-led narrative. Apply the [contribution test](references/writing-and-contribution.md#contribution-before-prose) and use meaningful experiment names throughout. For spatial or comparative figures consult the [external visual guide](references/visual-exemplars.md#external-composition-references).
+Read [evidence to manuscript](references/story-design.md) first for quantitative writing and plots. For matched repeated measures run the paired evidence module, prototype the linked comparison and write from its findings. Treat the full inherited standards as binding. Start with the short work order. Use --full to expand the complete relevant prompt for the audit.
 
-- For any writing, polishing, shortening or rewriting, read [writing and contribution](references/writing-and-contribution.md). Start with the scientific question and the evidenced advance. Cut irrelevant process history and anticipatory defenses. Preserve evidence that could change the reader's judgment.
-- Before returning edited prose, run the [Final Scientific Writing Audit](references/writing-and-contribution.md#final-scientific-writing-audit). Cover the whole final package for submission and the supplied scope for a partial edit. Report incomplete coverage honestly.
-- For a full manuscript or a substantial revision, read [references/master-prompt.md](references/master-prompt.md) and [references/writing-and-contribution.md](references/writing-and-contribution.md).
-- For reviewer responses, defensive writing audits, and submission checks, follow the [Defensive Writing Audit](references/writing-and-contribution.md#defensive-writing-audit). Run it as a separate paragraph-by-paragraph pass on the final manuscript, SI, and any response letter before signing off. Recheck affected passages after edits.
-- For experimental design, analysis planning, result verification, or reproducibility, also read [references/evidence-and-workflow.md](references/evidence-and-workflow.md).
-- For SI, captions, tables, cross-references, or abbreviations, read [references/si-and-captions.md](references/si-and-captions.md).
-- For a Methods framework, conceptual figure or redraw, follow the [illustration workflow](references/figure-design.md#illustration-workflow) before opening PowerPoint. Generate and verify a full reference, then generate separate transparent objects and recompose with editable labels. Never start with slide shapes. For quantitative evidence use verified notebook plots only. A layout pass alone cannot clear the [data figure review](references/figure-design.md#mandatory-redesign-gate).
+## Start with the deliverable
 
-- Mandatory release gate for every composite or framework, including SI. Follow [render and compare](references/figure-design.md#render-and-compare). A single layout or a clean geometry report is a draft. Run `scripts/check_panel_review.py --plate DIRECTORY` on the selected render before delivery. No review evidence means no final sign-off.
+Respect user scope, privacy, target journal and supplied templates. Work locally. Keep project data and review records out of the skill. Route each requested artifact below. Run `python -X utf8 scripts/work_order.py write figure word` from the skill directory, substituting the applicable tasks. Read the resulting sections and the linked specialist instructions before their stage. For long output read in chunks. Without Python use the same numbered sections in [the full prompt](references/master-prompt.md). The [original operating rules](references/operating-rules.md) remain binding for all routes. Review is automatic. Apply only in-scope checks to excerpts.
 
-- For every new or revised figure, run the [adaptive layout decision](references/figure-design.md#adaptive-layout-decision) before sign-off. Compare actual renders when a constraint competes with space. Keep a private record of the label and hierarchy decisions even when the validator is silent.
+| Task | Sections and handoff |
+|---|---|
+| plan | 1–2. Study design, verification, evidence and provenance |
+| write | 1–7,12. Claims, English prose, citations and scientific editing |
+| si | 5,7,10–12. Continuous SI, captions and synchronized cross-references |
+| response | 2–5. Reviewer questions, evidence, changes and locators |
+| figure | 7–10,13. Data plots, legends, portfolio and notebook |
+| framework | 7–10. Methods illustration and editable reconstruction |
+| word | 5,10,14. Template styles, editable mathematics and native inspection |
+| review | 15–16. Independent review and release |
 
-- Default to aligned peer panels. Enlarge any one panel only for a clearly justified main finding. Repeat the whole-figure collision and alignment review after every edit and on final exports. Use black text by default.
+## Execution contract
 
-- For figure planning, plotting, figure review, or visual restyling, read [references/figure-design.md](references/figure-design.md) and [references/visual-exemplars.md](references/visual-exemplars.md). For plotting code or notebooks, also read [references/plot-notebook.md](references/plot-notebook.md). Inspect the bundled synthetic exemplars and any user-supplied licensed references as visual grammar while preserving the new study's evidence structure.
-- In Word, use native editable equations even for a single variable in prose. Follow the [equation and script rules](references/word-template.md#equations) throughout the manuscript and SI. Verify actual structure and rendered typography.
-- For a DOCX deliverable, read [references/word-template.md](references/word-template.md), use [assets/Manuscript Template.docx](assets/Manuscript%20Template.docx), run `scripts/validate_docx.py` on the finished files, and follow the Documents skill's render-and-inspect gate. Require the Final Native Word Editing Quality Audit after the last save. Check both Word views and run `scripts/validate_docx.py --native-only` on every DOCX. Zero left-margin squares and zero nonbreaking spaces are mandatory even when PDF output looks correct.
-- For final validation, read [references/self-validation.md](references/self-validation.md). A full manuscript, SI, or journal-ready package must run every role listed there as independent agents or isolated contexts unless the user explicitly forbids orchestration; a narrower task runs the roles affected by that task.
+Before drafting, list requested files in a private plan.json at the project root. Example:
 
-For revisions, run the [structural defense check](references/writing-and-contribution.md#read-without-the-review-history) before polishing sentences. Review the current science without the response letter first. Then reconcile every reviewer request, changed denominator, quotation and locator. For figures, **open the relevant rendered PNG** via the [visual guide](references/visual-exemplars.md) before choosing a layout. Preserve the strongest approved design and compare new exports at matched widths.
+```json
+{"texts":["paper.txt"],"documents":["paper.docx"],"review":"REVIEW","plates":{"1":"Fig1.png"}}
+```
 
-For new quantitative figures, use short inward ticks on left and bottom axes by default. Open the [paired-site examples](references/figure-atlas.md#paired-site-examples) for panel-level uncertainty, unit charts and compact comparisons. Use the third example for current tick and mathematical typography conventions. Judge overall layout separately from detail.
+Use only requested deliverables. Plate keys name review subfolders. For clean copies set line_numbers to false only when requested. Run `python scripts/check_delivery.py /path/to/plan.json` after assembly for file tasks. Resolve missing or stale outputs and report remaining failures. This checks artifacts and never certifies scientific or aesthetic quality. The [original entry](references/legacy-entry.txt) is archived verbatim.
 
-For spatial figures, compare [C1](assets/visual-exemplars/C1.png) with [C2](assets/visual-exemplars/C2.png) at print size. Choose local detail or a measured cross-section based on the question. For matched observations inspect [D](assets/visual-exemplars/D.png). The [example notebook](assets/visual-exemplars/plot.ipynb) has one independent cell per figure. Adapt the layout to verified project data. Keep the approved panels unchanged when testing a local revision.
+## Execute in dependency order
 
-After filling a template, check actual replacement text, full-width figures and live fields using the [filled-copy check](references/word-template.md#filled-copy-check). Repeat after the final field update and pagination.
-
-For every figure, [test whether each element earns its space](references/figure-design.md#backgrounds-and-colour). Default to white. Remove layers that add no evidence or reading aid, even when data exist for them. Choose harmonious, distinguishable colours and preserve their meaning across the paper.
-
-For figure work, first follow the [local reference search and render check](references/figure-gallery.md) when configured. Keep every existing atlas, notebook and validation requirement. Then use the [12-page figure atlas](references/figure-atlas.md) to select and open the most relevant rendered example. Compare its information hierarchy against a simpler view. Plan the whole figure before assigning axes. Prioritize horizontal space between neighbouring panels. Before handoff run the [Figure Layout and Space Utilization Audit](references/figure-design.md#figure-layout-and-space-utilization-audit) for every main and SI figure.
-
-For sparse panels, inspect the [compact examples](references/figure-atlas.md#compact-multi-panel-figures) and run the [intra-panel check](references/figure-design.md#intra-panel-information-density-audit). Size each panel by the comparison it supports. Apply the [mandatory redesign gate](references/figure-design.md#mandatory-redesign-gate) to every main and SI panel. Block sign-off on any trigger until a structurally different export, matched comparison and documented choice exist. A shorter or recoloured copy alone fails.
-
-Before exporting any multi-panel Matplotlib figure, run the [live layout validator](references/figure-layout.md). Require one Text object per complete panel header and a measured 4–8 pt external legend gap to its declared panel group. A failure blocks approval. Inspect the rendered export as well.
-
-## Core workflow
-
-1. Read the journal rules, template, research materials, data, code outputs, current figures, and references. Record missing or unverified inputs without inventing them.
-2. State one central scientific claim and map each supporting finding to its analysis, figure panels, innovation, and contribution. Resolve evidence problems before polishing prose.
-3. Freeze the verified evidence base. Do not use a preferred direction, ranking, or significance result as the condition for accepting an analysis.
-4. Organize Results around scientific findings and figures. Cite and interpret every panel in order. Use conceptual or framework panels only when a Methods overview genuinely needs them; Results panels must carry data or analysis.
-5. Build Title, Abstract, Introduction, Discussion, SI, captions, and any cover letter around the same contribution. Keep claims, numbers, terminology, units, colors, and numbering synchronized.
-6. For a full manuscript or journal-ready package, run the required cold-read roles as separate agents or isolated contexts when orchestration is available; do not blend them into one simulated multi-role review. Integrate only after independent reports are frozen, fix supported issues, and repeat affected technical, field-expert, reader, visual, and publication-file checks until they pass.
-
-   For final writing review, require independent reports from the Scientific contribution editor and the Evidence and narrative balance reviewer under [self-validation](references/self-validation.md). Apply the [structural defensive writing audit](references/writing-and-contribution.md#structural-defensive-writing-evidence-weight-and-narrative-balance) across the main text, SI and any response. Resolve material omissions and misplaced emphasis before sign-off.
-
-7. After integrating edits, complete the dedicated writing audit on the delivery version. Reopen affected checks after any correction. Keep review notes outside the manuscript.
-
-8. Treat each reported defect as a prompt to check the entire comparable population across the in-scope manuscript, SI and submission files. Find the cause, repair every confirmed instance, preserve approved work, then repeat the scan on the delivery version. For Word deliverables complete the [Final Word Typography and Publication Audit](references/word-template.md#final-word-typography-and-publication-audit).
+1. **Evidence.** Before drafting, derive a private ledger from source files. One row per claim with its question, unit of analysis, denominator, contrast direction, statistic, source and material counterevidence. Check the aggregate against relevant subgroups and costs. For paired samples compute within-pair changes before summarizing. Never infer individual benefit from an average. Mark unverified claims and missing sources.
+2. **Story.** Write a one-sentence answer in plain language and state what decision or understanding changes. Test it against the ledger. Narrow unsupported claims now. Give each section a distinct job. Retain adverse evidence where it affects inference. Audit implicit defenses, lab-log language and technical shorthand across all artifacts.
+3. **Visual evidence.** First run `python scripts/prepare_references.py REVIEW` in a private workspace using an absolute REVIEW path. Open matching full originals individually and inspect dense details. See [source verification](references/visual-exemplars.md#source-verification). Record a transferable relationship and a rejected feature per plate. Choose layout from the central comparison. Render at least two structures and compare with references and sibling figures. Run live layout checks and [portfolio review](references/figure-design.md#reference-and-portfolio-review). Keep all versions private. If sources or reviewers are unavailable deliver a clearly marked draft.
+4. **Assembly.** Reconcile all numbers and ordered panel callouts with the ledger. Read captions independently. Open the [Word template](assets/Manuscript%20Template.docx) for Word work. Run `python scripts/validate_docx.py FILE.docx` and repeat with `--native-only`. Inspect native Word and every rendered page separately. Report each unavailable check.
+5. **Release.** Follow [role assignments](references/self-validation.md). Compare the file inventory to requested outputs. Run `python scripts/check_panel_review.py --set REVIEW` for figures after independent review. Confirm every requested plate has its own decision. Fix a defect across the entire affected population, rerender and repeat review. Never conflate executable checks with evidence accuracy, visual judgment or editorial approval.
 
 ## Non-negotiable standards
 

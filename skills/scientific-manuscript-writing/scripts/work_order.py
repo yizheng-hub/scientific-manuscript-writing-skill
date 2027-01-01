@@ -1,0 +1,45 @@
+"""Print a task-specific work order and the matching original prompt sections."""
+import argparse
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+ROUTES = {
+    "plan": ([1,2], "evidence-and-workflow", "Map the decision or mechanism to the comparison, population and evidence."),
+    "write": ([1,2,3,4,5,6,7,12], "writing-and-contribution", "Check the claim against the strongest contrary result and read topic sentences alone."),
+    "si": ([5,7,10,11,12], "si-and-captions", "Follow first citation order. Read the SI as an independent narrative."),
+    "response": ([2,3,4,5], "writing-and-contribution", "Map each request to answer, evidence and final location."),
+    "figure": ([7,8,9,10,13], "figure-design figure-layout visual-exemplars plot-notebook", "Render three colour trials per selected structure per references/composite.md, use figure_palette.groups(), check_palette(fig) before and check_render(path) after each PNG export. Prepare sources before rendering, compare alternatives and verify the set."),
+    "framework": ([7,8,9,10], "figure-design figure-layout visual-exemplars", "Generate a reference, separate transparent assets and editable labels. Verify the arrows."),
+    "word": ([5,10,14], "word-template", "Use the supplied DOCX as the base. Check XML, native editing and final pages."),
+    "review": ([15,16], "self-validation", "Freeze independent reports before integration. Repeat affected checks on final files.")
+}
+
+def order(tasks, full=True):
+    parts = re.split(r"(?m)^## (?=\d+\. )", (ROOT/"references/master-prompt.md").read_text(encoding="utf8"))
+    assert [int(x.split(".")[0]) for x in parts[1:]] == list(range(1,17))
+    sections, docs = set(), []
+    for key in dict.fromkeys([*tasks, "review"]):
+        nums, refs, action = ROUTES[key]
+        sections.update(nums)
+        docs.extend(refs.split())
+        yield f"- {key}: {action}"
+    for name in dict.fromkeys(docs):
+        path = ROOT / "references" / (name + ".md")
+        if not path.is_file():
+            raise FileNotFoundError(path)
+        yield f"Read {path}"
+    yield "Start with references/story-design.md for quantitative work."
+    if not full:
+        yield "Master prompt sections for review: " + ", ".join(map(str, sorted(sections)))
+        return
+    yield parts[0]
+    for i in sorted(sections):
+        yield "## " + parts[i]
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("tasks", nargs="+", choices=ROUTES)
+    parser.add_argument("--full", action="store_true")
+    args = parser.parse_args()
+    print("\n".join(order(args.tasks, args.full)))

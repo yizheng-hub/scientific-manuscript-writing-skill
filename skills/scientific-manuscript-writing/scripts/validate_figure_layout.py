@@ -347,6 +347,11 @@ def validate_figure_layout(
             for p in artist.get_window_extent(renderer).get_points()
         ):
             issues.append("Header or legend clipped by figure boundary")
+    from figure_palette import check_palette
+    try:
+        check_palette(fig)
+    except ValueError as exc:
+        issues.append(str(exc))
     review.extend(redesign)
     if issues:
         raise LayoutError("\n".join(dict.fromkeys(issues)))

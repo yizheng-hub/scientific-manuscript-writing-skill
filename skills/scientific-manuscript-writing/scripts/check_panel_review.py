@@ -37,7 +37,15 @@ def check(record):
 def verify_plate(folder, record):
     """Bind the decision to the exact rendered candidates and final PNG."""
     from hashlib import sha256
+    from prepare_references import verify_sources
+    verify_sources(folder, record)
     check(record)
+
+    for field in ("reference_source", "observed_detail", "transfer", "portfolio_check", "independent_review"):
+        if not isinstance(record.get(field), str) or not record[field].strip():
+            raise ValueError(f"Missing visual evidence: {field}")
+    if record.get("viewed") is not True or record.get("independent_pass") is not True:
+        raise ValueError("Reference inspection or independent review pending")
     for field in ("hierarchy", "labels", "visual_difference", "final_recheck"):
         if not str(record.get(field, "")).strip():
             raise ValueError(f"Missing decision: {field}")
@@ -54,8 +62,22 @@ def verify_plate(folder, record):
         raise ValueError("Final differs from reviewed choice")
 
 
+def verify_set(root):
+    ids = set()
+    for path in root.glob("*/decision.json"):
+        record = json.loads(path.read_text("utf-8-sig"))
+        verify_plate(path.parent, record)
+        ids.update(record["reference_ids"])
+    if len(ids) < 2:
+        raise ValueError("Review two complementary originals across the set")
+
+
 if __name__ == "__main__":
     import sys
+    if sys.argv[1:2] == ["--set"]:
+        verify_set(Path(sys.argv[2]))
+        print("Set records verified. Confirm all intended plates were included.")
+        sys.exit(0)
     if sys.argv[1:2] == ["--plate"]:
         folder = Path(sys.argv[2])
         verify_plate(folder, json.loads((folder / "decision.json").read_text(encoding="utf-8-sig")))

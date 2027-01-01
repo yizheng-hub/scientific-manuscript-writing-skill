@@ -1,5 +1,9 @@
 # Scientific figure references
 
+## Source verification
+
+Use a private REVIEW directory. Run `python scripts/prepare_references.py REVIEW` once per set or supply matching numeric IDs after REVIEW to fetch a subset. IDs follow the order below. For offline work place byte-identical originals at REVIEW/sources/ID.png and use --offline. The script checks known file hashes. Keep sources out of public deliverables. For each REVIEW/PLATE/decision.json include reference_ids as a list of strings such as ["9","17"]. Name the exact panel, an observed relationship between marks, a change it motivated, and one feature rejected for data reasons. The independent reviewer must open those originals and the render. A hash proves availability only. If retrieval fails, continue with local examples as a disclosed draft. Never claim full reference review.
+
 ## External composition references
 
 These public figures are separate from the synthetic examples below. Open a relevant source when available and identify the comparison it enables. Keep house typography, overlap checks and evidence requirements. Link to the original work and create fresh figures from the current study data.
@@ -20,9 +24,9 @@ Open the matching original alongside the candidate. The images remain on the sou
 
 ### Colour roles
 
-![Suggested palette with hex values](../assets/figure-palette.svg)
+![Required palette with hex values](../assets/figure-palette.svg)
 
-Approximate colours sampled from reference previews. Use the first row for distinct series and the lighter row for corresponding areas. Choose only relevant hues. Use one ordered lightness scale for magnitude, two hues around a meaningful reference for signed differences, and a separate missing-data key. Keep labels black. Verify thin strokes, grayscale and redundant category cues at publication size.
+Choose exact colours from G01–G20 in the SVG, ordered dark to light. G08, G09, G10 and G13 each have a middle tone. Follow [composite design](composite.md) over legacy examples. Avoid using similar hues as the sole distinguishing cue. Choose only relevant hues. Use one ordered lightness scale for magnitude, two hues around a meaningful reference for signed differences, and a separate missing-data key. Keep labels black. Verify thin strokes, grayscale and redundant category cues at publication size.
 
 ## Bundled synthetic examples
 

@@ -13,7 +13,7 @@ from validate_figure_layout import validate_figure_layout, LayoutError
 )
 class LayoutTests(unittest.TestCase):
     def setUp(self):
-        self.rc = plt.rc_context({"font.family": "Times New Roman", "font.size": 11})
+        self.rc = plt.rc_context({"axes.prop_cycle": plt.cycler(color=["#42779A", "#C4646C"]), "font.family": "Times New Roman", "font.size": 11})
         self.rc.__enter__()
         self.f, self.ax = plt.subplots(1, 3, figsize=(9, 4))
         self.f.subplots_adjust(bottom=0.4, top=0.8, wspace=0.4)

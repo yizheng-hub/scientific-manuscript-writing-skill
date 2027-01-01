@@ -1,9 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="112" viewBox="0 0 720 112">
-<title>Muted blue, green and rose with matching light fills</title><rect width="720" height="112" fill="white"/>
-<rect x="6" y="5" width="122" height="46" fill="#467696"/><text x="137" y="34" font-family="Times New Roman,serif" font-size="17">#467696</text>
-<rect x="246" y="5" width="122" height="46" fill="#508D76"/><text x="377" y="34" font-family="Times New Roman,serif" font-size="17">#508D76</text>
-<rect x="486" y="5" width="122" height="46" fill="#C4646C"/><text x="617" y="34" font-family="Times New Roman,serif" font-size="17">#C4646C</text>
-<rect x="6" y="61" width="122" height="46" fill="#A9BFD1"/><text x="137" y="90" font-family="Times New Roman,serif" font-size="17">#A9BFD1</text>
-<rect x="246" y="61" width="122" height="46" fill="#9EC0B3"/><text x="377" y="90" font-family="Times New Roman,serif" font-size="17">#9EC0B3</text>
-<rect x="486" y="61" width="122" height="46" fill="#E4AAA9"/><text x="617" y="90" font-family="Times New Roman,serif" font-size="17">#E4AAA9</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1090" font-family="Arial,sans-serif" font-size="17"><title>20 approved groups, 44 swatches</title><rect width="100%" height="100%" fill="white"/>
+<g id="G01"><text x="18" y="38" font-weight="bold">G01</text><text x="18" y="64">雾蓝</text>
+<rect x="118" y="16" width="259" height="57" fill="#42779A"/><text x="118" y="97">01上  #42779A</text>
+<rect x="382" y="16" width="259" height="57" fill="#A7BFD3"/><text x="382" y="97">01下  #A7BFD3</text>
+</g>
+<g id="G02"><text x="18" y="145" font-weight="bold">G02</text><text x="18" y="171">湖蓝</text>
+<rect x="118" y="123" width="259" height="57" fill="#307EBD"/><text x="118" y="204">13下  #307EBD</text>
+<rect x="382" y="123" width="259" height="57" fill="#B6C4E0"/><text x="382" y="204">10下  #B6C4E0</text>
+</g>
+<g id="G03"><text x="18" y="252" font-weight="bold">G03</text><text x="18" y="278">靛蓝</text>
+<rect x="118" y="230" width="259" height="57" fill="#6579A7"/><text x="118" y="311">10上  #6579A7</text>
+<rect x="382" y="230" width="259" height="57" fill="#AEB5DA"/><text x="382" y="311">15下  #AEB5DA</text>
+</g>
+<g id="G04"><text x="18" y="359" font-weight="bold">G04</text><text x="18" y="385">蓝紫</text>
+<rect x="118" y="337" width="259" height="57" fill="#7B82B4"/><text x="118" y="418">16上  #7B82B4</text>
+<rect x="382" y="337" width="259" height="57" fill="#BAB5D8"/><text x="382" y="418">17下  #BAB5D8</text>
+</g>
+<g id="G05"><text x="18" y="466" font-weight="bold">G05</text><text x="18" y="492">藤紫</text>
+<rect x="118" y="444" width="259" height="57" fill="#9277B1"/><text x="118" y="525">06上  #9277B1</text>
+<rect x="382" y="444" width="259" height="57" fill="#CDBDE1"/><text x="382" y="525">06下  #CDBDE1</text>
+</g>
+<g id="G06"><text x="18" y="573" font-weight="bold">G06</text><text x="18" y="599">蓝灰</text>
+<rect x="118" y="551" width="259" height="57" fill="#788792"/><text x="118" y="632">12上  #788792</text>
+<rect x="382" y="551" width="259" height="57" fill="#C3CDD3"/><text x="382" y="632">12下  #C3CDD3</text>
+</g>
+<g id="G07"><text x="18" y="680" font-weight="bold">G07</text><text x="18" y="706">松绿</text>
+<rect x="118" y="658" width="259" height="57" fill="#508D76"/><text x="118" y="739">02上  #508D76</text>
+<rect x="382" y="658" width="259" height="57" fill="#9EC0B3"/><text x="382" y="739">02下  #9EC0B3</text>
+</g>
+<g id="G08"><text x="18" y="787" font-weight="bold">G08</text><text x="18" y="813">青碧</text>
+<rect x="118" y="765" width="171" height="57" fill="#46999B"/><text x="118" y="846">08上  #46999B</text>
+<rect x="294" y="765" width="171" height="57" fill="#80C4BB"/><text x="294" y="846">28下  #80C4BB</text>
+<rect x="470" y="765" width="171" height="57" fill="#A3D3CF"/><text x="470" y="846">08下  #A3D3CF</text>
+</g>
+<g id="G09"><text x="18" y="894" font-weight="bold">G09</text><text x="18" y="920">草绿</text>
+<rect x="118" y="872" width="171" height="57" fill="#089E39"/><text x="118" y="953">26上  #089E39</text>
+<rect x="294" y="872" width="171" height="57" fill="#74BA86"/><text x="294" y="953">26下  #74BA86</text>
+<rect x="470" y="872" width="171" height="57" fill="#B7D8C0"/><text x="470" y="953">27下  #B7D8C0</text>
+</g>
+<g id="G10"><text x="18" y="1001" font-weight="bold">G10</text><text x="18" y="1027">橄榄绿</text>
+<rect x="118" y="979" width="171" height="57" fill="#839B59"/><text x="118" y="1060">09上  #839B59</text>
+<rect x="294" y="979" width="171" height="57" fill="#A5C75F"/><text x="294" y="1060">27上  #A5C75F</text>
+<rect x="470" y="979" width="171" height="57" fill="#C8D6A8"/><text x="470" y="1060">09下  #C8D6A8</text>
+</g>
+<g id="G11"><text x="670" y="38" font-weight="bold">G11</text><text x="670" y="64">麦黄</text>
+<rect x="770" y="16" width="259" height="57" fill="#D4AC48"/><text x="770" y="97">04上  #D4AC48</text>
+<rect x="1034" y="16" width="259" height="57" fill="#F1DDA0"/><text x="1034" y="97">04下  #F1DDA0</text>
+</g>
+<g id="G12"><text x="670" y="145" font-weight="bold">G12</text><text x="670" y="171">金黄</text>
+<rect x="770" y="123" width="259" height="57" fill="#E8A326"/><text x="770" y="204">25上  #E8A326</text>
+<rect x="1034" y="123" width="259" height="57" fill="#F8EFA8"/><text x="1034" y="204">25下  #F8EFA8</text>
+</g>
+<g id="G13"><text x="670" y="252" font-weight="bold">G13</text><text x="670" y="278">杏橙</text>
+<rect x="770" y="230" width="171" height="57" fill="#D88755"/><text x="770" y="311">05上  #D88755</text>
+<rect x="946" y="230" width="171" height="57" fill="#F3AE86"/><text x="946" y="311">23上  #F3AE86</text>
+<rect x="1122" y="230" width="171" height="57" fill="#F1C3A3"/><text x="1122" y="311">05下  #F1C3A3</text>
+</g>
+<g id="G14"><text x="670" y="359" font-weight="bold">G14</text><text x="670" y="385">蜜橙</text>
+<rect x="770" y="337" width="259" height="57" fill="#F3A85C"/><text x="770" y="418">24下  #F3A85C</text>
+<rect x="1034" y="337" width="259" height="57" fill="#EDCDC1"/><text x="1034" y="418">23下  #EDCDC1</text>
+</g>
+<g id="G15"><text x="670" y="466" font-weight="bold">G15</text><text x="670" y="492">陶棕</text>
+<rect x="770" y="444" width="259" height="57" fill="#B17B64"/><text x="770" y="525">11上  #B17B64</text>
+<rect x="1034" y="444" width="259" height="57" fill="#DEC0AF"/><text x="1034" y="525">11下  #DEC0AF</text>
+</g>
+<g id="G16"><text x="670" y="573" font-weight="bold">G16</text><text x="670" y="599">珊瑚红</text>
+<rect x="770" y="551" width="259" height="57" fill="#C4646C"/><text x="770" y="632">03上  #C4646C</text>
+<rect x="1034" y="551" width="259" height="57" fill="#E4AAA9"/><text x="1034" y="632">03下  #E4AAA9</text>
+</g>
+<g id="G17"><text x="670" y="680" font-weight="bold">G17</text><text x="670" y="706">柔红</text>
+<rect x="770" y="658" width="259" height="57" fill="#C67280"/><text x="770" y="739">22上  #C67280</text>
+<rect x="1034" y="658" width="259" height="57" fill="#EEA5B1"/><text x="1034" y="739">21下  #EEA5B1</text>
+</g>
+<g id="G18"><text x="670" y="787" font-weight="bold">G18</text><text x="670" y="813">莓红</text>
+<rect x="770" y="765" width="259" height="57" fill="#A32362"/><text x="770" y="846">19上  #A32362</text>
+<rect x="1034" y="765" width="259" height="57" fill="#D8B5BC"/><text x="1034" y="846">22下  #D8B5BC</text>
+</g>
+<g id="G19"><text x="670" y="894" font-weight="bold">G19</text><text x="670" y="920">蔷薇粉</text>
+<rect x="770" y="872" width="259" height="57" fill="#CE799D"/><text x="770" y="953">07上  #CE799D</text>
+<rect x="1034" y="872" width="259" height="57" fill="#EDBDD0"/><text x="1034" y="953">07下  #EDBDD0</text>
+</g>
+<g id="G20"><text x="670" y="1001" font-weight="bold">G20</text><text x="670" y="1027">兰粉</text>
+<rect x="770" y="979" width="259" height="57" fill="#CA79A5"/><text x="770" y="1060">18上  #CA79A5</text>
+<rect x="1034" y="979" width="259" height="57" fill="#F4C5DB"/><text x="1034" y="1060">18下  #F4C5DB</text>
+</g>
 </svg>
