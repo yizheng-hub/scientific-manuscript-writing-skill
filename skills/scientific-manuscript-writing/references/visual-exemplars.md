@@ -1,4 +1,30 @@
-# Synthetic visual exemplars
+# Scientific figure references
+
+## External composition references
+
+These public figures are separate from the synthetic examples below. Open a relevant source when available and identify the comparison it enables. Keep house typography, overlap checks and evidence requirements. Link to the original work and create fresh figures from the current study data.
+
+- [Climate-zone shifts](https://chokurei.github.io/eies-lab-site/team/zhang-yongan/publications/koppenshift-2026/) — Fig. 2 aligns longitude and latitude summaries with a map and combines regional distributions with shares. Use common geographic extents and name the weighting. Fig. 6 carries category colours from geography to flows.
+- [Interdependent networks](https://chokurei.github.io/eies-lab-site/team/zhang-yongan/publications/2026-hk-sixnet-energy-resilience/) — Fig. 4 pairs local maps with aligned response timelines and duration strips. Keep the same time origin. Fig. 6 separates overlapping spatial layers only where depth reveals network relationships.
+- [Urban resilience](https://chokurei.github.io/eies-lab-site/team/zhang-yongan/publications/2026-gciri-global-urban-resilience/) — Compare the global overview with Fig. 5. Carry group identities across a map, a composition plot and regional profiles. Use a ternary plot only for three components with a fixed sum.
+- [Floating photovoltaics](https://chokurei.github.io/eies-lab-site/team/zhang-yongan/publications/global-fpv-three-level-potential/) — Fig. 1 repeats matched maps and detail windows beside totals and a latitude profile. Fig. 4 aligns marginal profiles with the map and pairs gains and losses. Fig. 5 combines scenario envelopes and regional small multiples. Reuse scales and colour meanings across levels. Verify the same denominator before comparing shares.
+
+### Direct figure links
+
+Open the matching original alongside the candidate. The images remain on the source site. If offline, use the bundled examples and palette.
+
+- Climate shifts · [Architecture](https://chokurei.github.io/eies-lab-site/publications/koppenshift-2026/ed_fig1_gpsnet_architecture.png) · [Direction](https://chokurei.github.io/eies-lab-site/publications/koppenshift-2026/fig1_vector_compass_reversal.png) · [Regional variation](https://chokurei.github.io/eies-lab-site/publications/koppenshift-2026/fig2_physical_front_heterogeneity.png) · [Ecosystems](https://chokurei.github.io/eies-lab-site/publications/koppenshift-2026/fig3_natural_ecosystems_risk.png) · [Agriculture](https://chokurei.github.io/eies-lab-site/publications/koppenshift-2026/fig4_biosphere_breadbaskets.png) · [Cities](https://chokurei.github.io/eies-lab-site/publications/koppenshift-2026/fig5_urban_lockin_and_drivers.png) · [Adaptation](https://chokurei.github.io/eies-lab-site/publications/koppenshift-2026/fig6_global_archetypes_adaptation.png)
+- Networks · [Spatial profiles](https://chokurei.github.io/eies-lab-site/publications/2026-hk-sixnet-energy-resilience/fig2_spatial.png) · [Time profiles](https://chokurei.github.io/eies-lab-site/publications/2026-hk-sixnet-energy-resilience/fig4_buffers.png) · [Layered networks](https://chokurei.github.io/eies-lab-site/publications/2026-hk-sixnet-energy-resilience/fig6_planning.png)
+- Urban resilience · [Overview](https://chokurei.github.io/eies-lab-site/publications/2026-gciri-global-urban-resilience/featured.png) · [Composition](https://chokurei.github.io/eies-lab-site/publications/2026-gciri-global-urban-resilience/fig5.png)
+- Floating photovoltaics · [Matched maps](https://chokurei.github.io/eies-lab-site/publications/global-fpv-three-level-potential/fig1.png) · [Categories](https://chokurei.github.io/eies-lab-site/publications/global-fpv-three-level-potential/fig2.png) · [Rankings](https://chokurei.github.io/eies-lab-site/publications/global-fpv-three-level-potential/fig3.png) · [Spatial margins](https://chokurei.github.io/eies-lab-site/publications/global-fpv-three-level-potential/fig4.png) · [Scenarios](https://chokurei.github.io/eies-lab-site/publications/global-fpv-three-level-potential/fig5.png)
+
+### Colour roles
+
+![Suggested palette with hex values](../assets/figure-palette.svg)
+
+Approximate colours sampled from reference previews. Use the first row for distinct series and the lighter row for corresponding areas. Choose only relevant hues. Use one ordered lightness scale for magnitude, two hues around a meaningful reference for signed differences, and a separate missing-data key. Keep labels black. Verify thin strokes, grayscale and redundant category cues at publication size.
+
+## Bundled synthetic examples
 
 Open the rendered PNG matching the task. Inspect it beside the best approved project figure at equal width. State which comparison, hierarchy and encoding the current data support and which should be dropped. If previews cannot be viewed, record this and do not claim a visual match. Use the SVG for editable geometry. All values and locations are invented. Never copy exemplar data into a study.
 

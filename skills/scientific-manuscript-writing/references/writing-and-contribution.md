@@ -2,6 +2,12 @@
 
 ## Contribution before prose
 
+Start with evidence that the problem exists. For applied work, name the documented mismatch, affected groups, the choice they face and the consequence of current practice. Separate plausible causes from tested mechanisms. Verify the gap against what prior studies already resolve. If the pattern emerged during exploration, describe it honestly. Never retrofit social stakes or present an exploratory question as prespecified.
+
+Ask who could decide differently, between which options, and what evidence changes that choice. Distinguish a potential use from a measured benefit. For discovery research, specify what was overlooked, what prior explanation or expectation changes, and which observation warrants that change. A consequential phenomenon or mechanism can stand on its own.
+
+Read just the title, abstract and opening sentence of each Results section. They should convey the question, finding and advance in ordinary English. Lead with the inference, then its decisive comparison and uncertainty. Keep essential design conditions beside the claim. Move implementation detail to Methods or SI. Give experiments short descriptive names such as “the delayed recall test”. When numbering matters, write “Experiment 1” in full. Avoid E1, E2 and similar internal shorthand throughout prose, figures, legends, tables, SI and responses. Check context before editing established scientific symbols.
+
 Before drafting, write five short statements supported by the actual evidence:
 
 1. **Problem:** What consequential scientific or practical problem does the study address?

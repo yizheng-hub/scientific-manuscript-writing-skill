@@ -70,6 +70,8 @@ Check every plate folder with `check_panel_review.py --plate DIRECTORY`. Confirm
 
 ## Repeat the complete figure review
 
+Before figure sign-off, read headings and topic sentences without the technical detail. Identify the independently supported problem and the decision or scientific understanding changed by the evidence. Flag invented stakes. Inspect rendered labels as well as searchable text for opaque experiment codes and reconcile names across all files.
+
 Record hierarchy, justification for any enlargement, dimensions, alignment and collision results at draft, after every change, and again on each exported and placed figure. Keep the last two passes. Inspect all panels at publication size and zoom in on dense regions. Check text against text, text against all marks (including whiskers and caps), and objects against each other, including arrows, labels, legends, crops and panel boundaries. Verify black text unless intentional emphasis is documented. Preserve intentional data intersections only when legible. Any failure restarts the whole review. An automated pass alone cannot certify the final image.
 
 ## Final figure inspection

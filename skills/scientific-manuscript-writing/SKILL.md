@@ -9,6 +9,8 @@ Turn the supplied evidence into a clear scientific claim, a figure-led evidence 
 
 ## Route the task
 
+- For writing, establish the documented problem or unresolved scientific observation before choosing a method-led narrative. Apply the [contribution test](references/writing-and-contribution.md#contribution-before-prose) and use meaningful experiment names throughout. For spatial or comparative figures consult the [external visual guide](references/visual-exemplars.md#external-composition-references).
+
 - For any writing, polishing, shortening or rewriting, read [writing and contribution](references/writing-and-contribution.md). Start with the scientific question and the evidenced advance. Cut irrelevant process history and anticipatory defenses. Preserve evidence that could change the reader's judgment.
 - Before returning edited prose, run the [Final Scientific Writing Audit](references/writing-and-contribution.md#final-scientific-writing-audit). Cover the whole final package for submission and the supplied scope for a partial edit. Report incomplete coverage honestly.
 - For a full manuscript or a substantial revision, read [references/master-prompt.md](references/master-prompt.md) and [references/writing-and-contribution.md](references/writing-and-contribution.md).
