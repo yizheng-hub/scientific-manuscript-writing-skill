@@ -1,11 +1,11 @@
 ---
 name: scientific-manuscript-writing
-description: Develop, revise, audit, and format scientific manuscripts, Supplementary Information, responses to reviewers, captions, figures, and publication Word files. Use for evidence-led storytelling, contribution framing, defensive writing audits, cross-document consistency, or journal-ready visual design. Do not use for ordinary reports, essays, or administrative documents.
+description: Develop, revise, audit, and format scientific manuscripts, Supplementary Information, responses to reviewers, captions, figures, and publication Word files. Use for evidence-led storytelling, contribution framing, defensive writing audits, cross-document consistency, journal-ready visual design, graphical abstracts, publication integrity, submission readiness or editorial correspondence. Do not use for ordinary reports, essays, or administrative documents.
 metadata:
-  version: "2.6.0"
+  version: "2.7.0"
 ---
 
-# Scientific Manuscript Writing 2.6.0
+# Scientific Manuscript Writing 2.7.0
 
 ## Mandatory first action for any framework, methodology or conceptual diagram
 
@@ -16,6 +16,10 @@ Before designing any figure read references/composite.md. Complete its colour tr
 ## Mandatory scientific editing review
 
 Apply [four editing passes](references/revision-audit.md) for writing and review. For revisions freeze the original and run scripts/check_revision.py before sign-off. Include revisions in the delivery plan and resolve every changed passage against evidence. Preserve all prior scientific and formatting checks.
+
+## Task-specific editorial review
+
+Use the [review matrix](references/manuscript-matrix.md) through scripts/work_order.py. It supplements all inherited writing, figure, revision and Word requirements. For a complete submission use plan write si figure word submit review plus any applicable special tasks. For excerpts select the relevant rows. For planning or drafting use these privately, never as a mandatory visible article structure. For full readiness sign-off verify a private record using scripts/manuscript_review.py with the same tasks and --record FILE. Each ID maps to status (verified or inapplicable) and basis (evidence location or reason). Leave unsupported checks open and report gaps. Never transmit, submit, withdraw or contact anyone without explicit user authorization.
 
 ## First analysis step
 
@@ -34,6 +38,10 @@ Respect user scope, privacy, target journal and supplied templates. Work locally
 | figure | 7–10,13. Data plots, legends, portfolio and notebook |
 | framework | 7–10. Methods illustration and editable reconstruction |
 | word | 5,10,14. Template styles, editable mathematics and native inspection |
+| integrity | Check evidence provenance, permissions and related submissions |
+| graphical | Graphical abstract plus framework or figure as appropriate |
+| submit | Submission preparation including integrity and final proofs |
+| editor | Correspondence and appeals, draft only |
 | review | 15–16. Independent review and release |
 
 ## Execution contract
