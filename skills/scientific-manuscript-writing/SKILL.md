@@ -2,16 +2,20 @@
 name: scientific-manuscript-writing
 description: Develop, revise, audit, and format scientific manuscripts, Supplementary Information, responses to reviewers, captions, figures, and publication Word files. Use for evidence-led storytelling, contribution framing, defensive writing audits, cross-document consistency, or journal-ready visual design. Do not use for ordinary reports, essays, or administrative documents.
 metadata:
-  version: "2.5.1"
+  version: "2.6.0"
 ---
 
-# Scientific Manuscript Writing 2.5.1
+# Scientific Manuscript Writing 2.6.0
 
 ## Mandatory first action for any framework, methodology or conceptual diagram
 
 Read references/framework.md and references/figure-design.md (Illustration workflow) immediately. Map dependencies. Use Image Generation for a whole reference, inspect and freeze it BEFORE separate Image Generation calls for each text-free transparent object. Only then reconstruct in PowerPoint with movable PNGs, native editable Times New Roman labels and connectors. No shape-drawn subjects, stock substitutes, flattened reference or fake generation logs. Keep original files, run scripts/check_framework.py and the full delivery gate. If a stage is unavailable report incomplete. Never silently substitute another workflow.
 
 Before designing any figure read references/composite.md. Complete its colour trials on the chosen structure before delivery. Use scripts/figure_palette.py for every plot. Select from G01–G20 using groups(), 44 exact colours. Use opaque fills. Check both live artists and rendered PNGs. Its SVG swatches are binding wherever older examples suggest alternatives. Read the complete writing instructions for text, including references/operating-rules.md, references/writing-and-contribution.md and the full write work order.
+
+## Mandatory scientific editing review
+
+Apply [four editing passes](references/revision-audit.md) for writing and review. For revisions freeze the original and run scripts/check_revision.py before sign-off. Include revisions in the delivery plan and resolve every changed passage against evidence. Preserve all prior scientific and formatting checks.
 
 ## First analysis step
 

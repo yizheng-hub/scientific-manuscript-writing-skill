@@ -24,6 +24,9 @@ def order(tasks, full=True):
         sections.update(nums)
         docs.extend(refs.split())
         yield f"- {key}: {action}"
+    if sections.intersection({1, 3, 5, 7}):
+        docs.append("revision-audit")
+        yield "For edits preserve originals, run check_revision.py and include revisions in the delivery plan."
     for name in dict.fromkeys(docs):
         path = ROOT / "references" / (name + ".md")
         if not path.is_file():

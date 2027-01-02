@@ -147,6 +147,8 @@ Freeze both independent reports before integration. Resolve differences against 
 
 ## Final Scientific Writing Audit
 
+Complete the [four editing passes](revision-audit.md) including revision comparison for changed text before closing this audit.
+
 Run a separate editorial pass on the actual delivery text after integrating reviews and completing the Defensive Writing Audit. Cover the title, abstract, headings, body, captions, notes, SI, Highlights, cover letter and author replies wherever supplied. Protect reviewer quotations. For review-only work, propose changes without altering files. A partial edit covers the requested text and accessible context only.
 
 1. **Read without the project history.** Reconstruct the problem, unknown, innovation, finding, evidence and impact. Compare with the verified contribution account. Flag shifts from an observation to a mechanism, a projection to an outcome or an aspiration to a demonstrated benefit.

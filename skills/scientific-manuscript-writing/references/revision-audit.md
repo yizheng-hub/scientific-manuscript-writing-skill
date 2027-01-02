@@ -1,0 +1,20 @@
+# Scientific editing and meaning preservation
+
+Use these four passes for revisions, translation, polishing and shortening. For new writing apply the first three and compare against verified evidence. Respect the existing contribution, defensive writing, citation, layout and Word audits. Keep review artifacts private.
+
+1. **Scientific prose.** Recover who did what to which input, why the step was needed and what the reader needs next. Unpack nominalizations that obscure actions. Preserve established nouns. Review long sentences and nested conditions. Split at changes of inference, retaining logical scope and varied rhythm. Thirty English words and suffix clusters are prompts for inspection only.
+2. **Claim and evidence.** For each consequential verb check the exact comparison, design, validation population and underlying panel or statistical analysis. For statistical significance verify the relevant test, uncertainty, threshold and multiplicity where applicable. Describe practical size separately. Do not infer equivalence from a nonsignificant result. Preserve uncertainty in proposed explanations, remove empty hedges and replace vague magnitudes only with verified values. Never promote a single validation setting to a universal claim.
+3. **Terminology.** Build a private list of preferred terms, distinct nearby concepts, abbreviations and approved translations. Check prose, axes, tables, captions, SI and replies. Distinguish precision from accuracy and repeatability from reproducibility. Allow grammatical variants that retain meaning. Inspect unresolved references and decorative synonym changes manually.
+4. **Meaning preservation.** Freeze the original. For each changed passage compare actor, groups, input, purpose, time, endpoint, exclusions, baseline, direction, estimates, denominator, units, signs, precision, intervals, equations, notation, qualifiers and adjacent source support. A correlation must remain a correlation. Preserve negation and conditional scope through sentence splits. Recheck unchanged numbers against their referents. For language-only edits restore any substantive drift and flag suspected source errors separately. For authorized corrections record the evidence and authority. Repeat after final assembly.
+
+## Local revision gate
+
+Run `python scripts/check_revision.py original.docx edited.docx --terms terms.json`. Optional terms file is a JSON array of exact strings. Exit 1 requests review of differences. Output contains only locations, categories and a fingerprint. Locations are [one-based first nonempty block, count], with zero count for an empty side. TXT, Markdown and TeX use lines. DOCX uses paragraphs in sorted part order including tables, footnotes, endnotes, headers and footers. Compare resolved copies for tracked changes, preserving the originals. OMML markup or field changes can be formatting only. Regex cues for English and some Chinese constructions are incomplete. Manually inspect actual Word rendering, linked sources, complex fields, images, comments, embedded objects and cross-language meaning. A clean report cannot certify equivalence.
+
+For edited deliverables set `"mode":"revision"` in a separate revision plan with the usual texts or documents list. Add a revisions mapping for every edited file. Match the exact ordered term list and report fingerprint. Example fragment for one block after verification:
+
+```json
+{"mode":"revision","texts":["edited.txt"],"revisions":{"edited.txt":{"before":"original.txt","terms":["precision"],"revision":"COPY_REPORT_FINGERPRINT","decisions":{"1":{"status":"equivalent","basis":"Checked the condition still applies to both estimates."}}}}}
+```
+
+Run `python scripts/check_delivery.py plan.json`. Every changed block requires a specific evidence-based decision, equivalent or authorized. Never auto-approve from category counts. Missing decisions or stale fingerprints block delivery. A plan without revisions is for new work only. Check report coverage and record remaining limitations.

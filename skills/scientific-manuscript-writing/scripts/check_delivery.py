@@ -6,7 +6,8 @@ from check_panel_review import verify_set
 from validate_docx import validate
 
 def check(root, plan):
-    errors = []
+    from check_revision import review_errors
+    errors = review_errors(root, plan)
     if not plan.get("plates") and not plan.get("documents") and not plan.get("texts"):
         raise ValueError("Declare requested outputs before review")
     for name in plan.get("texts", []):
