@@ -42,6 +42,9 @@ def order(tasks, full=True):
         yield f"Read {path}"
     yield "Start with references/story-design.md for quantitative work."
     yield "Use references/manuscript-matrix.md. Run python scripts/manuscript_review.py " + " ".join(tasks)
+    if set(tasks).intersection({"plan", "write", "review", "submit"}) and (not full or 1 not in sections):
+        start = parts[1].index("### 科研主线复核")
+        yield parts[1][start:parts[1].index("\n\n", parts[1].index("复读时先只看", start))]
     if full:
         for key, action in select(tasks).items():
             yield f"[{key}] {action}"
