@@ -36,6 +36,18 @@ Ask what an informed reader could have said before seeing these results. If the 
 
 Test the strongest alternative explanation and the most relevant baseline. If another approach wins on an important outcome, report the trade-off and justify the choice against the intended use. Compare the revised account with the original after substantive edits. Change the central claim only for a documented reason grounded in evidence, corrected interpretation or scope. Reassess criticism independently. Preserve sound passages during local edits.
 
+## Test the argument in both directions
+
+Use the existing evidence ledger privately. For excerpts, apply only the relevant checks and mark missing context as unknown. Do not add a checklist to the manuscript.
+
+- **Before drafting.** For each central question, identify the strongest relevant prior result, the condition under which it leaves a consequential uncertainty, the comparison that can resolve it, the observed answer and the change in understanding. Trace back from the headline to its exact support. Narrow an unanswered promise or flag missing evidence. If the design estimates an association, remove promises to explain its cause.
+- **Literature and Methods.** Group studies by what their designs can distinguish. Attach references to the exact proposition each supports. For each decisive method choice, ask what information an alternative would lose. Walk one observation from its inclusion rule through transformations to a reported value. Flag any step another researcher would have to guess. Keep assumptions and equations needed to interpret the result in the main text. Route lengthy derivations to a cited appendix or SI when permitted.
+- **Results and Discussion.** Draft the findings without figure numbers, then restore each supporting callout. In Discussion select comparisons that could alter the inference. Align populations, baselines, denominators, units and time windows before explaining disagreement. Describe a possible explanation as a hypothesis unless it was tested. With combined sections, keep observation and interpretation distinguishable.
+- **After drafting.** Finalize the title against the strongest supported answer. Read it as a search result and check that a reader can identify the subject and scope. Read the abstract alone for the question, decisive design, result and implication. Give the conclusion one central inference with the boundary that matters most. Never introduce new evidence there. Apply journal-specific title and highlight limits only after verification.
+- **Revision.** Separate the editor’s overall concern from individual requests. For each substantive reply, connect the concern to a concrete change, evidence and a verified location in the final file. For a declined request, explain the scientific reason and any clarification made. Check whether the same issue recurs elsewhere.
+
+**Diagnostic example.** A shorter average transit time cannot establish more reliable arrival. If only means are available, report the change in mean time and narrow the title and question. If repeated trips are available, define a lateness threshold or a distributional measure and compare like trips before claiming a reliability improvement.
+
 ## Keep one story across the manuscript
 
 - **Title:** Name the research object and the most transferable finding. Lead with the method only when the method is the principal scientific advance.

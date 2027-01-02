@@ -2,10 +2,10 @@
 name: scientific-manuscript-writing
 description: Develop, revise, audit, and format scientific manuscripts, Supplementary Information, responses to reviewers, captions, figures, and publication Word files. Use for evidence-led storytelling, contribution framing, defensive writing audits, cross-document consistency, or journal-ready visual design. Do not use for ordinary reports, essays, or administrative documents.
 metadata:
-  version: "2.5.0"
+  version: "2.5.1"
 ---
 
-# Scientific Manuscript Writing 2.5
+# Scientific Manuscript Writing 2.5.1
 
 ## Mandatory first action for any framework, methodology or conceptual diagram
 
@@ -24,7 +24,7 @@ Respect user scope, privacy, target journal and supplied templates. Work locally
 | Task | Sections and handoff |
 |---|---|
 | plan | 1–2. Study design, verification, evidence and provenance |
-| write | 1–7,12. Claims, English prose, citations and scientific editing |
+| write | 1–7,12. Apply [two-way argument review](references/writing-and-contribution.md#test-the-argument-in-both-directions). Claims, English prose, citations and scientific editing |
 | si | 5,7,10–12. Continuous SI, captions and synchronized cross-references |
 | response | 2–5. Reviewer questions, evidence, changes and locators |
 | figure | 7–10,13. Data plots, legends, portfolio and notebook |

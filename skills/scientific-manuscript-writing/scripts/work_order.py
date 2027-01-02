@@ -5,8 +5,8 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 ROUTES = {
-    "plan": ([1,2], "evidence-and-workflow", "Map the decision or mechanism to the comparison, population and evidence."),
-    "write": ([1,2,3,4,5,6,7,12], "writing-and-contribution", "Check the claim against the strongest contrary result and read topic sentences alone."),
+    "plan": ([1,2], "evidence-and-workflow writing-and-contribution", "Map the decision or mechanism to the comparison, population and evidence."),
+    "write": ([1,2,3,4,5,6,7,12], "writing-and-contribution", "Trace each question to an answer and each headline back to evidence. Check the claim against the strongest contrary result and read topic sentences alone."),
     "si": ([5,7,10,11,12], "si-and-captions", "Follow first citation order. Read the SI as an independent narrative."),
     "response": ([2,3,4,5], "writing-and-contribution", "Map each request to answer, evidence and final location."),
     "figure": ([7,8,9,10,13], "figure-design figure-layout visual-exemplars plot-notebook", "Render three colour trials per selected structure per references/composite.md, use figure_palette.groups(), check_palette(fig) before and check_render(path) after each PNG export. Prepare sources before rendering, compare alternatives and verify the set."),
